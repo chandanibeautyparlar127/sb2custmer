@@ -1,0 +1,1446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>SURAJ AI - Shop</title>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-database-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: #1a1a2e;
+            color: #fff;
+            overflow-x: hidden;
+        }
+
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 15px 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            z-index: 1000;
+            background: rgba(26, 26, 46, 0.98);
+            backdrop-filter: blur(10px);
+            border-bottom: 2px solid #00d4ff;
+            box-shadow: 0 0 30px rgba(0, 212, 255, 0.3);
+            transform: translateY(-100%);
+            animation: slideDown 0.8s ease forwards;
+        }
+
+        @media (min-width: 768px) {
+            .navbar {
+                flex-direction: row;
+                justify-content: space-between;
+                align-items: center;
+                padding: 15px 30px;
+            }
+        }
+
+        @keyframes slideDown {
+            to { transform: translateY(0); }
+        }
+
+        .logo-section {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+            width: 100%;
+        }
+
+        @media (min-width: 768px) {
+            .logo-section {
+                flex-direction: row;
+                width: auto;
+            }
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+        }
+
+        .logo i {
+            font-size: 2rem;
+            color: #00d4ff;
+            filter: drop-shadow(0 0 10px #00d4ff);
+            animation: glow 2s ease-in-out infinite;
+        }
+
+        @keyframes glow {
+            0%, 100% { filter: drop-shadow(0 0 10px #00d4ff); }
+            50% { filter: drop-shadow(0 0 20px #00d4ff); }
+        }
+
+        .logo h1 {
+            font-size: 1.2rem;
+            font-weight: 700;
+            background: linear-gradient(45deg, #fff, #00d4ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .social-media {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+            width: 100%;
+        }
+
+        @media (min-width: 768px) {
+            .social-media {
+                width: auto;
+                margin-left: 20px;
+            }
+        }
+
+        .social-icon {
+            width: 35px;
+            height: 35px;
+            border: 2px solid #00d4ff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            text-decoration: none;
+            transition: 0.3s;
+            position: relative;
+            overflow: hidden;
+            font-size: 0.9rem;
+        }
+
+        .social-icon::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: #00d4ff;
+            transition: 0.3s;
+            z-index: -1;
+        }
+
+        .social-icon:hover::before {
+            left: 0;
+        }
+
+        .social-icon:hover {
+            color: #1a1a2e;
+            transform: translateY(-5px);
+            box-shadow: 0 0 20px #00d4ff;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            flex-wrap: wrap;
+        }
+
+        @media (min-width: 768px) {
+            .nav-links {
+                width: auto;
+                gap: 20px;
+            }
+        }
+
+        .nav-links a {
+            color: #fff;
+            text-decoration: none;
+            font-weight: 500;
+            position: relative;
+            padding: 5px 0;
+            transition: 0.3s;
+            cursor: pointer;
+            font-size: 0.9rem;
+        }
+
+        .nav-links a::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #00d4ff;
+            transition: 0.3s;
+            box-shadow: 0 0 10px #00d4ff;
+        }
+
+        .nav-links a:hover::before {
+            width: 100%;
+        }
+
+        .nav-links a:hover {
+            color: #00d4ff;
+        }
+
+        .nav-links .cart-link {
+            position: relative;
+        }
+
+        .nav-links .cart-link .cart-count {
+            position: absolute;
+            top: -8px;
+            right: -12px;
+            background: #ff4444;
+            color: #fff;
+            border-radius: 50%;
+            padding: 2px 8px;
+            font-size: 0.7rem;
+            font-weight: 600;
+        }
+
+        .nav-links .premium-btn {
+            border: 2px solid #00d4ff;
+            padding: 6px 15px;
+            border-radius: 40px;
+            background: transparent;
+            transition: 0.3s;
+        }
+
+        .nav-links .premium-btn:hover {
+            background: #00d4ff;
+            color: #1a1a2e;
+            box-shadow: 0 0 20px #00d4ff;
+        }
+
+        .menu-toggle {
+            display: none;
+            font-size: 1.5rem;
+            color: #00d4ff;
+            cursor: pointer;
+        }
+
+        .main-container {
+            margin-top: 180px;
+            padding: 15px;
+        }
+
+        @media (min-width: 768px) {
+            .main-container {
+                margin-top: 120px;
+                padding: 20px 30px;
+            }
+        }
+
+        /* ===== AUTH MODAL ===== */
+        .auth-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            z-index: 3000;
+            justify-content: center;
+            align-items: center;
+            backdrop-filter: blur(10px);
+        }
+
+        .auth-modal.active {
+            display: flex;
+        }
+
+        .auth-box {
+            background: #1a1a2e;
+            border: 2px solid #00d4ff;
+            border-radius: 20px;
+            padding: 30px;
+            width: 420px;
+            max-width: 90%;
+            box-shadow: 0 0 50px rgba(0, 212, 255, 0.2);
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .auth-box h2 {
+            text-align: center;
+            color: #00d4ff;
+            margin-bottom: 8px;
+        }
+
+        .auth-box .sub-text {
+            text-align: center;
+            color: #6c6c8a;
+            margin-bottom: 20px;
+            font-size: 0.9rem;
+        }
+
+        .auth-box input {
+            width: 100%;
+            padding: 12px 15px;
+            margin-bottom: 12px;
+            background: rgba(255,255,255,0.1);
+            border: 2px solid #00d4ff;
+            border-radius: 10px;
+            color: #fff;
+            font-size: 1rem;
+        }
+
+        .auth-box input:focus {
+            outline: none;
+            box-shadow: 0 0 20px rgba(0, 212, 255, 0.2);
+        }
+
+        .auth-box .otp-input-group {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+
+        .auth-box .otp-input-group input {
+            flex: 1;
+            text-align: center;
+            font-size: 1.5rem;
+            letter-spacing: 5px;
+        }
+
+        .auth-box .auth-btn {
+            width: 100%;
+            padding: 12px;
+            background: #00d4ff;
+            border: none;
+            border-radius: 30px;
+            color: #1a1a2e;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.3s;
+            margin-top: 5px;
+        }
+
+        .auth-box .auth-btn:hover {
+            box-shadow: 0 0 30px rgba(0, 212, 255, 0.4);
+            transform: scale(1.02);
+        }
+
+        .auth-box .auth-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .auth-box .auth-btn:disabled:hover {
+            transform: none;
+            box-shadow: none;
+        }
+
+        .auth-box .switch-auth {
+            text-align: center;
+            margin-top: 15px;
+            color: #6c6c8a;
+            font-size: 0.9rem;
+        }
+
+        .auth-box .switch-auth span {
+            color: #00d4ff;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .auth-box .divider {
+            display: flex;
+            align-items: center;
+            margin: 15px 0;
+        }
+
+        .auth-box .divider::before,
+        .auth-box .divider::after {
+            content: '';
+            flex: 1;
+            border-bottom: 1px solid #2a2a44;
+        }
+
+        .auth-box .divider span {
+            padding: 0 15px;
+            color: #6c6c8a;
+            font-size: 0.8rem;
+        }
+
+        .auth-box .google-btn {
+            width: 100%;
+            padding: 12px;
+            background: #fff;
+            border: none;
+            border-radius: 30px;
+            color: #1a1a2e;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 5px;
+        }
+
+        .auth-box .google-btn:hover {
+            box-shadow: 0 0 30px rgba(255,255,255,0.3);
+            transform: scale(1.02);
+        }
+
+        .auth-box .resend-otp {
+            text-align: center;
+            margin-top: 10px;
+            color: #6c6c8a;
+            font-size: 0.85rem;
+        }
+
+        .auth-box .resend-otp span {
+            color: #00d4ff;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .auth-box .resend-otp .timer {
+            color: #ff4444;
+        }
+
+        /* ===== HERO ===== */
+        .hero-section {
+            text-align: center;
+            padding: 40px 20px;
+            background: rgba(255,255,255,0.05);
+            border: 2px solid #00d4ff;
+            border-radius: 20px;
+            margin-bottom: 30px;
+            backdrop-filter: blur(10px);
+        }
+
+        .hero-section h1 {
+            font-size: 2rem;
+            background: linear-gradient(45deg, #fff, #00d4ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 10px;
+        }
+
+        .hero-section p {
+            color: #00d4ff;
+            font-size: 1rem;
+            opacity: 0.8;
+        }
+
+        .hero-section .whatsapp-btn {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 10px 25px;
+            background: #25D366;
+            color: #fff;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .hero-section .whatsapp-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 30px rgba(37, 211, 102, 0.5);
+        }
+
+        /* ===== PRODUCTS ===== */
+        .section-title {
+            font-size: 1.5rem;
+            color: #00d4ff;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .product-card {
+            background: rgba(255,255,255,0.05);
+            border: 2px solid #00d4ff;
+            border-radius: 15px;
+            padding: 15px;
+            transition: 0.3s;
+            backdrop-filter: blur(10px);
+            position: relative;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 0 30px rgba(0, 212, 255, 0.3);
+        }
+
+        .product-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 10px;
+            background: #1a1a2e;
+        }
+
+        .product-card .new-badge {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: #ff4444;
+            color: #fff;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            font-weight: 600;
+        }
+
+        .product-card h3 {
+            font-size: 1.1rem;
+            margin: 10px 0 5px;
+            color: #fff;
+        }
+
+        .product-card .category {
+            color: #00d4ff;
+            font-size: 0.8rem;
+            opacity: 0.8;
+        }
+
+        .product-card .price {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #00d4ff;
+            margin: 8px 0;
+        }
+
+        .product-card .stock-status {
+            display: inline-block;
+            padding: 3px 12px;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .product-card .stock-status.in-stock {
+            background: rgba(40, 167, 69, 0.3);
+            color: #28a745;
+            border: 1px solid #28a745;
+        }
+
+        .product-card .stock-status.out-of-stock {
+            background: rgba(220, 53, 69, 0.3);
+            color: #dc3545;
+            border: 1px solid #dc3545;
+        }
+
+        .product-card .add-to-cart {
+            width: 100%;
+            padding: 10px;
+            border: 2px solid #00d4ff;
+            border-radius: 30px;
+            background: transparent;
+            color: #fff;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .product-card .add-to-cart:hover {
+            background: #00d4ff;
+            color: #1a1a2e;
+            box-shadow: 0 0 20px #00d4ff;
+        }
+
+        .product-card .add-to-cart:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .product-card .add-to-cart:disabled:hover {
+            background: transparent;
+            color: #fff;
+            box-shadow: none;
+        }
+
+        /* ===== CART ===== */
+        .cart-sidebar {
+            position: fixed;
+            top: 0;
+            right: -400px;
+            width: 380px;
+            height: 100%;
+            background: #1a1a2e;
+            border-left: 2px solid #00d4ff;
+            z-index: 2000;
+            padding: 20px;
+            transition: right 0.3s ease;
+            overflow-y: auto;
+            backdrop-filter: blur(10px);
+        }
+
+        .cart-sidebar.open {
+            right: 0;
+        }
+
+        .cart-sidebar .cart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #00d4ff;
+        }
+
+        .cart-sidebar .cart-header h2 {
+            color: #00d4ff;
+        }
+
+        .cart-sidebar .close-cart {
+            font-size: 1.5rem;
+            color: #fff;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .cart-sidebar .close-cart:hover {
+            color: #ff4444;
+            transform: rotate(90deg);
+        }
+
+        .cart-item {
+            display: flex;
+            gap: 15px;
+            padding: 15px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .cart-item img {
+            width: 60px;
+            height: 60px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+
+        .cart-item .item-details {
+            flex: 1;
+        }
+
+        .cart-item .item-details h4 {
+            font-size: 0.9rem;
+            color: #fff;
+        }
+
+        .cart-item .item-details .item-price {
+            color: #00d4ff;
+            font-weight: 600;
+        }
+
+        .cart-item .item-details .item-qty {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 5px;
+        }
+
+        .cart-item .item-details .item-qty button {
+            width: 25px;
+            height: 25px;
+            border: 1px solid #00d4ff;
+            border-radius: 50%;
+            background: transparent;
+            color: #fff;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .cart-item .item-details .item-qty button:hover {
+            background: #00d4ff;
+            color: #1a1a2e;
+        }
+
+        .cart-item .remove-item {
+            color: #ff4444;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .cart-item .remove-item:hover {
+            transform: scale(1.2);
+        }
+
+        .cart-total {
+            padding: 20px 0;
+            border-top: 2px solid #00d4ff;
+            margin-top: 20px;
+        }
+
+        .cart-total h3 {
+            color: #fff;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .cart-total h3 span {
+            color: #00d4ff;
+        }
+
+        .checkout-btn {
+            width: 100%;
+            padding: 14px;
+            border: 2px solid #00d4ff;
+            border-radius: 30px;
+            background: #00d4ff;
+            color: #1a1a2e;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.3s;
+            margin-top: 15px;
+        }
+
+        .checkout-btn:hover {
+            background: transparent;
+            color: #fff;
+            box-shadow: 0 0 30px rgba(0, 212, 255, 0.3);
+        }
+
+        .empty-cart {
+            text-align: center;
+            padding: 40px 0;
+            color: #6c6c8a;
+        }
+
+        .empty-cart i {
+            font-size: 3rem;
+            color: #00d4ff;
+            margin-bottom: 15px;
+            opacity: 0.5;
+        }
+
+        /* ===== TOAST ===== */
+        .toast {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            padding: 15px 25px;
+            background: rgba(26, 26, 46, 0.95);
+            border: 2px solid #00d4ff;
+            border-radius: 10px;
+            color: #fff;
+            z-index: 9999;
+            display: none;
+            animation: slideUp 0.5s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .toast.show {
+            display: block;
+        }
+
+        @keyframes slideUp {
+            from { transform: translateY(100px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            width: 45px;
+            height: 45px;
+            background: linear-gradient(135deg, #00d4ff, #00a8cc);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #1a1a2e;
+            text-decoration: none;
+            font-size: 1.2rem;
+            box-shadow: 0 0 30px #00d4ff;
+            opacity: 0;
+            visibility: hidden;
+            transition: 0.3s;
+            z-index: 998;
+            border: none;
+            cursor: pointer;
+        }
+
+        .back-to-top.show {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .back-to-top:hover {
+            transform: translateY(-5px);
+        }
+
+        @media (max-width: 768px) {
+            .products-grid {
+                grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+            }
+            .cart-sidebar {
+                width: 100%;
+                right: -100%;
+            }
+            .menu-toggle {
+                display: block;
+            }
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                width: 100%;
+                padding: 20px 0;
+            }
+            .nav-links.active {
+                display: flex;
+            }
+            .auth-box {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===== TOAST ===== -->
+    <div id="toast" class="toast"></div>
+
+    <!-- ===== AUTH MODAL ===== -->
+    <div id="authModal" class="auth-modal">
+        <div class="auth-box">
+            <h2 id="authTitle">Login / Signup</h2>
+            <p class="sub-text" id="authSub">Enter your phone number to continue</p>
+            
+            <!-- Phone Input -->
+            <div id="phoneInputGroup">
+                <input type="tel" id="phoneInput" placeholder="Enter Phone Number" />
+                <button class="auth-btn" id="sendOtpBtn" onclick="sendOTP()">
+                    <i class="fas fa-paper-plane"></i> Send OTP
+                </button>
+            </div>
+
+            <!-- OTP Input -->
+            <div id="otpInputGroup" style="display:none;">
+                <div class="otp-input-group">
+                    <input type="text" id="otpInput" placeholder="Enter OTP" maxlength="6" />
+                </div>
+                <button class="auth-btn" id="verifyOtpBtn" onclick="verifyOTP()">
+                    <i class="fas fa-check"></i> Verify OTP
+                </button>
+                <div class="resend-otp">
+                    Didn't receive OTP? <span onclick="resendOTP()">Resend</span>
+                    <span class="timer" id="timerDisplay"></span>
+                </div>
+            </div>
+            
+            <div class="divider"><span>OR</span></div>
+            
+            <button class="google-btn" onclick="googleSignIn()">
+                <i class="fab fa-google" style="color: #ea4335;"></i> Continue with Google
+            </button>
+            
+            <div class="switch-auth">
+                <span id="switchText">New user? </span>
+                <span id="switchLink" onclick="toggleAuthMode()">Sign up</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== NAVBAR ===== -->
+    <nav class="navbar">
+        <div class="logo-section">
+            <div class="logo" onclick="navigateTo('home')">
+                <i class="fas fa-graduation-cap"></i>
+                <div>
+                    <h1>SURAJ AI</h1>
+                    <span style="font-size: 0.7rem; color: #00d4ff;">Shop & Learn</span>
+                </div>
+            </div>
+            
+            <div class="social-media">
+                <a href="https://www.instagram.com/backlock_2024?igsh=MWMzc29leG45dmJqbQ==" class="social-icon" title="Instagram">
+                    <i class="fab fa-instagram"></i>
+                </a>
+                <a href="https://www.facebook.com/profile.php?id=61579322197572&mibextid=ZbWKwL" class="social-icon" title="Facebook">
+                    <i class="fab fa-facebook-f"></i>
+                </a>
+                <a href="https://t.me/animesupperworld" class="social-icon" title="Telegram">
+                    <i class="fab fa-telegram-plane"></i>
+                </a>
+                <a href="https://x.com/solutionenjo127" class="social-icon" title="Twitter">
+                    <i class="fab fa-twitter"></i>
+                </a>
+                <a href="https://pin.it/1LF1j46WC" class="social-icon" title="Pinterest">
+                    <i class="fab fa-pinterest"></i>
+                </a>
+                <a href="https://youtube.com" class="social-icon" title="YouTube">
+                    <i class="fab fa-youtube"></i>
+                </a>
+                <a href="https://surajlabai.github.io/suraj" class="social-icon" title="Portfolio">
+                    <i class="fas fa-briefcase"></i>
+                </a>
+            </div>
+        </div>
+        
+        <div class="nav-links" id="navLinks">
+            <a onclick="navigateTo('home')"><i class="fas fa-home"></i> Home</a>
+            <a onclick="navigateTo('products')"><i class="fas fa-box"></i> Products</a>
+            <a class="cart-link" onclick="toggleCart()">
+                <i class="fas fa-shopping-cart"></i> Cart
+                <span class="cart-count" id="cartCount">0</span>
+            </a>
+            <a onclick="handleUserClick()" class="premium-btn" id="authNavBtn">
+                <i class="fas fa-user"></i> <span id="userBtnText">Login</span>
+            </a>
+        </div>
+
+        <div class="menu-toggle" onclick="toggleMenu()">
+            <i class="fas fa-bars"></i>
+        </div>
+    </nav>
+
+    <!-- ===== MAIN CONTAINER ===== -->
+    <div class="main-container" id="mainContainer">
+        
+        <!-- ===== HOME SECTION ===== -->
+        <div id="homeSection">
+            <div class="hero-section">
+                <h1>Welcome to SURAJ AI Store</h1>
+                <p>Discover premium products at the best prices</p>
+                <button class="whatsapp-btn" onclick="joinWhatsApp()">
+                    <i class="fab fa-whatsapp"></i> Join WhatsApp Group
+                </button>
+            </div>
+
+            <h2 class="section-title"><i class="fas fa-fire" style="color: #ff4444;"></i> Featured Products</h2>
+            <div class="products-grid" id="featuredProducts">
+                <p style="color: #6c6c8a; text-align: center; grid-column: 1/-1;">Loading products...</p>
+            </div>
+        </div>
+
+        <!-- ===== PRODUCTS SECTION ===== -->
+        <div id="productsSection" style="display: none;">
+            <h2 class="section-title"><i class="fas fa-box"></i> All Products</h2>
+            <div class="products-grid" id="allProducts">
+                <p style="color: #6c6c8a; text-align: center; grid-column: 1/-1;">Loading products...</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== CART SIDEBAR ===== -->
+    <div id="cartSidebar" class="cart-sidebar">
+        <div class="cart-header">
+            <h2><i class="fas fa-shopping-cart"></i> Your Cart</h2>
+            <span class="close-cart" onclick="toggleCart()"><i class="fas fa-times"></i></span>
+        </div>
+        <div id="cartItems">
+            <div class="empty-cart">
+                <i class="fas fa-shopping-bag"></i>
+                <p>Your cart is empty</p>
+            </div>
+        </div>
+        <div class="cart-total" id="cartTotalSection" style="display: none;">
+            <h3>Total: <span id="cartTotal">₹0</span></h3>
+            <button class="checkout-btn" onclick="checkout()">Proceed to Checkout</button>
+        </div>
+    </div>
+
+    <!-- ===== BACK TO TOP ===== -->
+    <button class="back-to-top" id="backToTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <script>
+        // ============================================
+        // FIREBASE CONFIG
+        // ============================================
+        const firebaseConfig = {
+            apiKey: "AIzaSyBWboop2NtbdfGyjfAYabWXM09V9U3xVdo",
+            authDomain: "online-shopping-c3081.firebaseapp.com",
+            databaseURL: "https://online-shopping-c3081-default-rtdb.firebaseio.com",
+            projectId: "online-shopping-c3081",
+            storageBucket: "online-shopping-c3081.firebasestorage.app",
+            messagingSenderId: "652206097848",
+            appId: "1:652206097848:web:36433c60a35f1df296bb4d",
+            measurementId: "G-DCXE824N0C"
+        };
+
+        firebase.initializeApp(firebaseConfig);
+        const db = firebase.database();
+        const auth = firebase.auth();
+        const provider = new firebase.auth.GoogleAuthProvider();
+
+        console.log("✅ Firebase Connected!");
+
+        // ============================================
+        // GLOBAL VARIABLES
+        // ============================================
+        let currentUser = null;
+        let cart = JSON.parse(localStorage.getItem('cart')) || [];
+        let isLoginMode = false;
+        let confirmationResult = null;
+        let timerInterval = null;
+        let resendTimer = 60;
+
+        // ============================================
+        // PHONE + OTP AUTH FUNCTIONS
+        // ============================================
+        function toggleAuthMode() {
+            isLoginMode = !isLoginMode;
+            document.getElementById('authTitle').textContent = isLoginMode ? 'Login' : 'Signup';
+            document.getElementById('authSub').textContent = isLoginMode ? 'Login with your phone' : 'Sign up with your phone';
+            document.getElementById('switchText').textContent = isLoginMode ? "New user? " : "Already have an account? ";
+            document.getElementById('switchLink').textContent = isLoginMode ? 'Sign up' : 'Login';
+        }
+
+        function sendOTP() {
+            const phone = document.getElementById('phoneInput').value.trim();
+            
+            if (!phone || phone.length < 10) {
+                showToast('⚠️ Please enter a valid phone number');
+                return;
+            }
+
+            // Format phone number with country code
+            const phoneNumber = '+91' + phone;
+            
+            const btn = document.getElementById('sendOtpBtn');
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending...';
+
+            auth.signInWithPhoneNumber(phoneNumber, new firebase.auth.RecaptchaVerifier('authModal'))
+                .then((result) => {
+                    confirmationResult = result;
+                    document.getElementById('phoneInputGroup').style.display = 'none';
+                    document.getElementById('otpInputGroup').style.display = 'block';
+                    showToast('✅ OTP sent to ' + phoneNumber);
+                    btn.disabled = false;
+                    btn.innerHTML = '<i class="fas fa-paper-plane"></i> Send OTP';
+                    startTimer();
+                })
+                .catch((error) => {
+                    showToast('❌ Error: ' + error.message);
+                    btn.disabled = false;
+                    btn.innerHTML = '<i class="fas fa-paper-plane"></i> Send OTP';
+                    console.error(error);
+                });
+        }
+
+        function verifyOTP() {
+            const otp = document.getElementById('otpInput').value.trim();
+            
+            if (!otp || otp.length < 6) {
+                showToast('⚠️ Please enter valid 6-digit OTP');
+                return;
+            }
+
+            const btn = document.getElementById('verifyOtpBtn');
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Verifying...';
+
+            confirmationResult.confirm(otp)
+                .then((result) => {
+                    currentUser = result.user;
+                    const phone = currentUser.phoneNumber;
+                    
+                    localStorage.setItem('user', JSON.stringify({
+                        phone: phone,
+                        name: currentUser.displayName || phone
+                    }));
+                    
+                    db.ref('users/' + phone.replace(/[+]/g, '_')).set({
+                        name: phone,
+                        phone: phone,
+                        createdAt: new Date().toISOString()
+                    });
+                    
+                    document.getElementById('authModal').classList.remove('active');
+                    updateUserUI();
+                    showToast('✅ Welcome! 🎉');
+                    loadProducts();
+                    btn.disabled = false;
+                    btn.innerHTML = '<i class="fas fa-check"></i> Verify OTP';
+                    clearInterval(timerInterval);
+                })
+                .catch((error) => {
+                    showToast('❌ Invalid OTP: ' + error.message);
+                    btn.disabled = false;
+                    btn.innerHTML = '<i class="fas fa-check"></i> Verify OTP';
+                });
+        }
+
+        function resendOTP() {
+            if (resendTimer > 0) {
+                showToast('⏳ Please wait ' + resendTimer + ' seconds');
+                return;
+            }
+            
+            const phone = document.getElementById('phoneInput').value.trim();
+            const phoneNumber = '+91' + phone;
+            
+            showToast('📤 Resending OTP...');
+            
+            auth.signInWithPhoneNumber(phoneNumber, new firebase.auth.RecaptchaVerifier('authModal'))
+                .then((result) => {
+                    confirmationResult = result;
+                    showToast('✅ OTP resent successfully');
+                    startTimer();
+                })
+                .catch((error) => {
+                    showToast('❌ Error: ' + error.message);
+                });
+        }
+
+        function startTimer() {
+            resendTimer = 60;
+            const timerDisplay = document.getElementById('timerDisplay');
+            timerDisplay.textContent = ' (Resend in ' + resendTimer + 's)';
+            
+            clearInterval(timerInterval);
+            timerInterval = setInterval(() => {
+                resendTimer--;
+                timerDisplay.textContent = ' (Resend in ' + resendTimer + 's)';
+                if (resendTimer <= 0) {
+                    clearInterval(timerInterval);
+                    timerDisplay.textContent = '';
+                }
+            }, 1000);
+        }
+
+        // ============================================
+        // GOOGLE SIGN-IN
+        // ============================================
+        function googleSignIn() {
+            auth.signInWithPopup(provider)
+                .then(result => {
+                    currentUser = result.user;
+                    localStorage.setItem('user', JSON.stringify({
+                        email: currentUser.email,
+                        name: currentUser.displayName || currentUser.email.split('@')[0]
+                    }));
+                    
+                    db.ref('users/' + currentUser.email.replace(/[.]/g, '_')).set({
+                        name: currentUser.displayName || currentUser.email.split('@')[0],
+                        email: currentUser.email,
+                        createdAt: new Date().toISOString()
+                    });
+                    
+                    document.getElementById('authModal').classList.remove('active');
+                    updateUserUI();
+                    showToast('✅ Welcome! 🎉');
+                    loadProducts();
+                })
+                .catch(error => {
+                    showToast('❌ Google Sign-in failed: ' + error.message);
+                });
+        }
+
+        // ============================================
+        // USER FUNCTIONS
+        // ============================================
+        function handleUserClick() {
+            if (currentUser) {
+                if (confirm('Logout?')) {
+                    auth.signOut();
+                    currentUser = null;
+                    localStorage.removeItem('user');
+                    updateUserUI();
+                    showToast('Logged out');
+                }
+            } else {
+                document.getElementById('authModal').classList.add('active');
+                // Reset to phone input
+                document.getElementById('phoneInputGroup').style.display = 'block';
+                document.getElementById('otpInputGroup').style.display = 'none';
+                document.getElementById('phoneInput').value = '';
+                document.getElementById('otpInput').value = '';
+                clearInterval(timerInterval);
+                document.getElementById('timerDisplay').textContent = '';
+            }
+        }
+
+        function updateUserUI() {
+            const user = JSON.parse(localStorage.getItem('user'));
+            if (user) {
+                currentUser = user;
+                document.getElementById('userBtnText').textContent = user.name || user.phone || 'User';
+                document.getElementById('authNavBtn').innerHTML = '<i class="fas fa-user"></i> ' + (user.name || user.phone || 'User');
+            } else {
+                currentUser = null;
+                document.getElementById('userBtnText').textContent = 'Login';
+                document.getElementById('authNavBtn').innerHTML = '<i class="fas fa-user"></i> Login';
+            }
+            updateCartUI();
+        }
+
+        // ============================================
+        // WHATSAPP JOIN
+        // ============================================
+        function joinWhatsApp() {
+            if (!currentUser) {
+                showToast('⚠️ Please login first');
+                document.getElementById('authModal').classList.add('active');
+                return;
+            }
+
+            const userId = currentUser.phone || currentUser.email;
+            db.ref('whatsapp_users/' + userId.replace(/[+.]/g, '_')).set({
+                name: currentUser.name || currentUser.phone || 'User',
+                userId: userId,
+                joinedAt: new Date().toISOString()
+            });
+
+            const groupLink = 'https://chat.whatsapp.com/YOUR_GROUP_LINK';
+            window.open(groupLink, '_blank');
+            showToast('✅ Joining WhatsApp group... 🎉');
+        }
+
+        // ============================================
+        // PRODUCTS
+        // ============================================
+        function loadProducts() {
+            const featuredGrid = document.getElementById('featuredProducts');
+            const allGrid = document.getElementById('allProducts');
+            
+            featuredGrid.innerHTML = '<p style="color: #6c6c8a; text-align: center; grid-column: 1/-1;">Loading products...</p>';
+            allGrid.innerHTML = '<p style="color: #6c6c8a; text-align: center; grid-column: 1/-1;">Loading products...</p>';
+
+            db.ref('products').on('value', (snapshot) => {
+                const products = snapshot.val();
+                
+                if (!products) {
+                    featuredGrid.innerHTML = '<p style="color: #6c6c8a; text-align: center; grid-column: 1/-1;">No products available</p>';
+                    allGrid.innerHTML = '<p style="color: #6c6c8a; text-align: center; grid-column: 1/-1;">No products available</p>';
+                    return;
+                }
+
+                const productList = Object.keys(products).map(key => ({ id: key, ...products[key] }));
+                const featured = productList.filter(p => p.isNew === true);
+                renderProducts(featured, featuredGrid, true);
+                renderProducts(productList, allGrid, false);
+            });
+        }
+
+        function renderProducts(products, grid, isFeatured) {
+            grid.innerHTML = '';
+
+            if (products.length === 0) {
+                grid.innerHTML = '<p style="color: #6c6c8a; text-align: center; grid-column: 1/-1;">No products found</p>';
+                return;
+            }
+
+            products.forEach(product => {
+                const card = document.createElement('div');
+                card.className = 'product-card';
+                const inStock = product.stock && product.stock > 0;
+                
+                card.innerHTML = `
+                    ${product.isNew ? '<span class="new-badge">NEW</span>' : ''}
+                    <img src="${product.image || 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=400&q=80'}" alt="${product.name}" />
+                    <h3>${product.name}</h3>
+                    <div class="category">${product.category || 'General'}</div>
+                    <div class="price">₹${product.price}</div>
+                    <span class="stock-status ${inStock ? 'in-stock' : 'out-of-stock'}">
+                        ${inStock ? '✅ In Stock' : '❌ Out of Stock'}
+                    </span>
+                    <button class="add-to-cart" ${!inStock ? 'disabled' : ''} onclick="addToCart('${product.id}', '${product.name}', ${product.price}, '${product.image || ''}')">
+                        ${inStock ? '🛒 Add to Cart' : 'Out of Stock'}
+                    </button>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        // ============================================
+        // NAVIGATION
+        // ============================================
+        function navigateTo(section) {
+            document.getElementById('homeSection').style.display = 'none';
+            document.getElementById('productsSection').style.display = 'none';
+            
+            if (section === 'home') {
+                document.getElementById('homeSection').style.display = 'block';
+            } else if (section === 'products') {
+                document.getElementById('productsSection').style.display = 'block';
+                loadProducts();
+            }
+            
+            document.getElementById('navLinks').classList.remove('active');
+        }
+
+        function toggleMenu() {
+            document.getElementById('navLinks').classList.toggle('active');
+        }
+
+        // ============================================
+        // CART
+        // ============================================
+        function addToCart(id, name, price, image) {
+            const existing = cart.find(item => item.id === id);
+            if (existing) {
+                existing.quantity += 1;
+            } else {
+                cart.push({ id, name, price, image, quantity: 1 });
+            }
+            localStorage.setItem('cart', JSON.stringify(cart));
+            updateCartUI();
+            showToast(`✅ ${name} added to cart! 🛒`);
+        }
+
+        function updateCartUI() {
+            const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+            document.getElementById('cartCount').textContent = totalItems;
+            
+            const container = document.getElementById('cartItems');
+            const totalSection = document.getElementById('cartTotalSection');
+            
+            if (cart.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-cart">
+                        <i class="fas fa-shopping-bag"></i>
+                        <p>Your cart is empty</p>
+                    </div>
+                `;
+                totalSection.style.display = 'none';
+                return;
+            }
+
+            let html = '';
+            let total = 0;
+            
+            cart.forEach((item, index) => {
+                total += item.price * item.quantity;
+                html += `
+                    <div class="cart-item">
+                        <img src="${item.image || 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=100&q=80'}" alt="${item.name}" />
+                        <div class="item-details">
+                            <h4>${item.name}</h4>
+                            <div class="item-price">₹${item.price}</div>
+                            <div class="item-qty">
+                                <button onclick="updateQuantity(${index}, -1)">-</button>
+                                <span>${item.quantity}</span>
+                                <button onclick="updateQuantity(${index}, 1)">+</button>
+                            </div>
+                        </div>
+                        <span class="remove-item" onclick="removeFromCart(${index})"><i class="fas fa-trash"></i></span>
+                    </div>
+                `;
+            });
+            
+            container.innerHTML = html;
+            document.getElementById('cartTotal').textContent = total;
+            totalSection.style.display = 'block';
+        }
+
+        function updateQuantity(index, change) {
+            cart[index].quantity += change;
+            if (cart[index].quantity <= 0) {
+                cart.splice(index, 1);
+            }
+            localStorage.setItem('cart', JSON.stringify(cart));
+            updateCartUI();
+        }
+
+        function removeFromCart(index) {
+            cart.splice(index, 1);
+            localStorage.setItem('cart', JSON.stringify(cart));
+            updateCartUI();
+        }
+
+        function toggleCart() {
+            document.getElementById('cartSidebar').classList.toggle('open');
+            updateCartUI();
+        }
+
+        function checkout() {
+            if (!currentUser) {
+                showToast('⚠️ Please login to checkout');
+                document.getElementById('authModal').classList.add('active');
+                return;
+            }
+
+            if (cart.length === 0) {
+                showToast('⚠️ Your cart is empty');
+                return;
+            }
+
+            const order = {
+                userId: currentUser.uid || currentUser.phone || currentUser.email,
+                userName: currentUser.displayName || currentUser.name || 'Guest',
+                userPhone: currentUser.phone || '',
+                userEmail: currentUser.email || '',
+                items: cart,
+                total: cart.reduce((sum, item) => sum + (item.price * item.quantity), 0),
+                status: 'pending',
+                createdAt: new Date().toISOString()
+            };
+
+            db.ref('orders').push(order).then(() => {
+                cart = [];
+                localStorage.setItem('cart', JSON.stringify(cart));
+                updateCartUI();
+                toggleCart();
+                showToast('✅ Order placed successfully! 🎉');
+            });
+        }
+
+        // ============================================
+        // TOAST
+        // ============================================
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 4000);
+        }
+
+        // ============================================
+        // INIT
+        // ============================================
+        function init() {
+            updateUserUI();
+            updateCartUI();
+            loadProducts();
+            
+            window.addEventListener('scroll', () => {
+                const btn = document.getElementById('backToTop');
+                if (window.scrollY > 500) {
+                    btn.classList.add('show');
+                } else {
+                    btn.classList.remove('show');
+                }
+            });
+        }
+
+        document.getElementById('authModal').addEventListener('click', (e) => {
+            if (e.target === e.currentTarget) document.getElementById('authModal').classList.remove('active');
+        });
+
+        window.onload = init;
+    </script>
+</body>
+</html>
