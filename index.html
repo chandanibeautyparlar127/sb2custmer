@@ -3,18 +3,17 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
-<title>SURAJ AI — Shop & Learn</title>
+<title>SURAJ AI — Smart Shopping List</title>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
 <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-database-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif}
 body{min-height:100vh;background:#1a1a2e;color:#fff;overflow-x:hidden}
 a{color:#00d4ff}
 
-/* ===== NAVBAR ===== */
+/* NAVBAR */
 .navbar{position:fixed;top:0;left:0;width:100%;padding:12px 20px;display:flex;flex-direction:column;gap:12px;z-index:1000;background:rgba(26,26,46,.98);backdrop-filter:blur(10px);border-bottom:2px solid #00d4ff;box-shadow:0 0 30px rgba(0,212,255,.3);transform:translateY(-100%);animation:slideDown .8s ease forwards}
 @media(min-width:768px){.navbar{flex-direction:row;justify-content:space-between;align-items:center;padding:12px 30px}}
 @keyframes slideDown{to{transform:translateY(0)}}
@@ -44,11 +43,10 @@ a{color:#00d4ff}
 .nav-links .admin-btn:hover{background:#ffaa00;color:#1a1a2e;box-shadow:0 0 20px #ffaa00}
 .menu-toggle{display:none;font-size:1.5rem;color:#00d4ff;cursor:pointer}
 
-/* ===== LAYOUT ===== */
 .main-container{margin-top:190px;padding:15px}
 @media(min-width:768px){.main-container{margin-top:120px;padding:20px 30px}}
 
-/* ===== SEARCH & FILTER ===== */
+/* SEARCH */
 .search-filter-section{display:flex;flex-direction:column;gap:15px;margin-bottom:25px;padding:18px;background:rgba(255,255,255,.05);border:2px solid #00d4ff;border-radius:15px;backdrop-filter:blur(10px)}
 @media(min-width:768px){.search-filter-section{flex-direction:row;align-items:center;justify-content:space-between}}
 .search-box{display:flex;align-items:center;gap:10px;flex:1;background:rgba(255,255,255,.08);border-radius:30px;padding:5px 15px;border:1px solid #00d4ff}
@@ -59,14 +57,13 @@ a{color:#00d4ff}
 .filter-btn{padding:8px 16px;border:2px solid #00d4ff;border-radius:30px;background:transparent;color:#fff;font-size:.8rem;font-weight:500;cursor:pointer;transition:.3s}
 .filter-btn:hover,.filter-btn.active{background:#00d4ff;color:#1a1a2e;box-shadow:0 0 20px rgba(0,212,255,.3)}
 
-/* ===== HERO ===== */
+/* HERO */
 .hero-section{text-align:center;padding:40px 20px;background:rgba(255,255,255,.05);border:2px solid #00d4ff;border-radius:20px;margin-bottom:25px;backdrop-filter:blur(10px)}
 .hero-section h1{font-size:2rem;background:linear-gradient(45deg,#fff,#00d4ff);-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:10px}
 .hero-section p{color:#00d4ff;font-size:1rem;opacity:.8}
-.hero-section .whatsapp-btn{display:inline-block;margin-top:15px;padding:10px 25px;background:#25D366;color:#fff;border-radius:30px;text-decoration:none;font-weight:600;transition:.3s;border:none;cursor:pointer}
-.hero-section .whatsapp-btn:hover{transform:scale(1.05);box-shadow:0 0 30px rgba(37,211,102,.5)}
+.hero-section .code-display{display:inline-block;margin-top:15px;padding:10px 20px;background:rgba(0,212,255,.15);border:1px dashed #00d4ff;border-radius:30px;font-family:monospace;font-size:1.1rem;color:#00d4ff;font-weight:700;letter-spacing:1px;cursor:pointer}
 
-/* ===== PRODUCTS GRID (FIXED) ===== */
+/* PRODUCTS */
 .section-title{font-size:1.5rem;color:#00d4ff;margin-bottom:20px;display:flex;align-items:center;gap:10px}
 .products-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:18px;margin-bottom:30px}
 @media(max-width:480px){.products-grid{grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}}
@@ -88,7 +85,7 @@ a{color:#00d4ff}
 .product-card .add-to-cart:disabled{opacity:.5;cursor:not-allowed}
 .no-products{color:#6c6c8a;text-align:center;grid-column:1/-1;padding:40px 0;font-size:1.1rem}
 
-/* ===== MODALS ===== */
+/* MODALS */
 .modal-overlay{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.85);z-index:3000;justify-content:center;align-items:center;backdrop-filter:blur(8px);padding:20px;overflow-y:auto}
 .modal-overlay.active{display:flex}
 .modal-box{background:#1a1a2e;border:2px solid #00d4ff;border-radius:20px;padding:30px;width:460px;max-width:100%;max-height:90vh;overflow-y:auto;box-shadow:0 0 50px rgba(0,212,255,.2)}
@@ -97,49 +94,20 @@ a{color:#00d4ff}
 .modal-box .close-x{position:absolute;top:15px;right:20px;color:#fff;font-size:1.5rem;cursor:pointer}
 .modal-box .close-x:hover{color:#ff4444}
 
-/* ===== CONSENT NOTICE ===== */
-.consent-list{background:rgba(0,212,255,.08);border:1px solid rgba(0,212,255,.3);border-radius:12px;padding:15px;margin:15px 0;font-size:.85rem;line-height:1.7}
-.consent-list h4{color:#00d4ff;font-size:.9rem;margin:10px 0 6px}
-.consent-list h4:first-child{margin-top:0}
-.consent-list ul{padding-left:20px;color:#c8c8e0}
-.consent-list ul li{margin:3px 0}
-.consent-checkbox{display:flex;align-items:flex-start;gap:10px;margin:15px 0;padding:12px;background:rgba(255,255,255,.05);border-radius:10px;cursor:pointer}
-.consent-checkbox input{margin-top:3px;width:18px;height:18px;accent-color:#00d4ff;cursor:pointer}
-.consent-checkbox label{font-size:.85rem;color:#fff;cursor:pointer;line-height:1.5}
-.consent-checkbox label a{color:#00d4ff;text-decoration:underline}
+/* CODE BOX */
+.code-box{margin:15px 0;padding:15px;background:rgba(0,212,255,.08);border:1px solid rgba(0,212,255,.3);border-radius:12px;text-align:center}
+.code-box .code{font-family:monospace;font-size:1.6rem;font-weight:700;color:#00d4ff;letter-spacing:2px;margin:5px 0}
+.code-box .hint{font-size:.78rem;color:#8a8aa8;line-height:1.4}
 
-/* ===== LANGUAGE TOGGLE ===== */
-.lang-toggle{display:flex;gap:8px;justify-content:center;margin-bottom:15px}
-.lang-btn{padding:5px 14px;border:1px solid #00d4ff;border-radius:20px;background:transparent;color:#fff;font-size:.75rem;cursor:pointer;transition:.3s}
-.lang-btn.active{background:#00d4ff;color:#1a1a2e}
+.form-group{margin-bottom:12px}
+.form-group label{display:block;font-size:.82rem;color:#8a8aa8;margin-bottom:5px;font-weight:500}
+.form-group input,.form-group select,.form-group textarea{width:100%;padding:10px 14px;background:rgba(255,255,255,.08);border:1px solid #00d4ff;border-radius:10px;color:#fff;font-size:.9rem;outline:none;font-family:'Poppins',sans-serif}
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus{border-color:#00d4ff;box-shadow:0 0 10px rgba(0,212,255,.3)}
+.form-group textarea{resize:vertical;min-height:60px}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:480px){.form-row{grid-template-columns:1fr}}
 
-/* ===== AUTH ===== */
-.auth-box{text-align:center}
-.auth-box .google-btn{width:100%;padding:14px;background:#fff;border:none;border-radius:30px;color:#1a1a2e;font-weight:600;cursor:pointer;transition:.3s;display:flex;align-items:center;justify-content:center;gap:12px;font-size:1.05rem;margin-top:15px}
-.auth-box .google-btn:hover:not(:disabled){box-shadow:0 0 30px rgba(255,255,255,.3);transform:scale(1.02)}
-.auth-box .google-btn:disabled{opacity:.5;cursor:not-allowed}
-.auth-box .google-btn i{font-size:1.3rem}
-.auth-box .user-info{margin-top:20px;padding:15px;background:rgba(255,255,255,.05);border-radius:12px;border:1px solid #00d4ff;text-align:left}
-.auth-box .user-info p{color:#fff;font-size:.9rem;margin:5px 0}
-.auth-box .user-info .name{color:#00d4ff;font-weight:600;font-size:1.1rem}
-.auth-box .logout-btn{margin-top:15px;padding:10px 30px;background:#ff4444;border:none;border-radius:30px;color:#fff;font-weight:600;cursor:pointer;transition:.3s;width:100%}
-.auth-box .logout-btn:hover{background:#cc0000;transform:scale(1.02)}
-
-/* ===== PROFILE / DATA RIGHTS ===== */
-.profile-section{margin:20px 0;padding:15px;background:rgba(255,255,255,.05);border-radius:12px;border:1px solid rgba(0,212,255,.3)}
-.profile-section h3{color:#00d4ff;font-size:1rem;margin-bottom:12px;display:flex;align-items:center;gap:8px}
-.profile-section .row{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.08);font-size:.88rem}
-.profile-section .row:last-child{border-bottom:none}
-.profile-section .row span:first-child{color:#8a8aa8}
-.profile-section .row span:last-child{color:#fff;font-weight:500}
-.profile-section .btn{padding:8px 16px;border:2px solid #00d4ff;border-radius:30px;background:transparent;color:#fff;font-weight:500;cursor:pointer;transition:.3s;font-size:.82rem;margin:5px 5px 5px 0}
-.profile-section .btn:hover{background:#00d4ff;color:#1a1a2e;box-shadow:0 0 15px rgba(0,212,255,.4)}
-.profile-section .btn.danger{border-color:#ff4444;color:#ff4444}
-.profile-section .btn.danger:hover{background:#ff4444;color:#fff;box-shadow:0 0 15px rgba(255,68,68,.4)}
-.profile-section .btn.warn{border-color:#ffaa00;color:#ffaa00}
-.profile-section .btn.warn:hover{background:#ffaa00;color:#1a1a2e;box-shadow:0 0 15px rgba(255,170,0,.4)}
-
-/* ===== CART ===== */
+/* LIST SIDEBAR */
 .cart-sidebar{position:fixed;top:0;right:-400px;width:380px;height:100%;background:#1a1a2e;border-left:2px solid #00d4ff;z-index:2000;padding:20px;transition:right .3s ease;overflow-y:auto;backdrop-filter:blur(10px)}
 @media(max-width:420px){.cart-sidebar{width:100%;right:-100%}}
 .cart-sidebar.open{right:0}
@@ -147,7 +115,8 @@ a{color:#00d4ff}
 .cart-sidebar .cart-header h2{color:#00d4ff}
 .cart-sidebar .close-cart{font-size:1.5rem;color:#fff;cursor:pointer;transition:.3s}
 .cart-sidebar .close-cart:hover{color:#ff4444;transform:rotate(90deg)}
-.cart-item{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.1)}
+.cart-item{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.1);align-items:center}
+.cart-item.bought{opacity:.5;text-decoration:line-through}
 .cart-item img{width:60px;height:60px;object-fit:cover;border-radius:8px;background:#0f0f1e}
 .cart-item .item-details{flex:1;min-width:0}
 .cart-item .item-details h4{font-size:.88rem;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -155,7 +124,9 @@ a{color:#00d4ff}
 .cart-item .item-details .item-qty{display:flex;align-items:center;gap:8px;margin-top:5px}
 .cart-item .item-details .item-qty button{width:25px;height:25px;border:1px solid #00d4ff;border-radius:50%;background:transparent;color:#fff;cursor:pointer;transition:.3s}
 .cart-item .item-details .item-qty button:hover{background:#00d4ff;color:#1a1a2e}
-.cart-item .remove-item{color:#ff4444;cursor:pointer;transition:.3s;align-self:flex-start}
+.cart-item .bought-btn{background:transparent;border:1px solid #28a745;color:#28a745;border-radius:50%;width:28px;height:28px;cursor:pointer;transition:.3s;flex-shrink:0}
+.cart-item .bought-btn:hover{background:#28a745;color:#fff}
+.cart-item .remove-item{color:#ff4444;cursor:pointer;transition:.3s;align-self:center;flex-shrink:0}
 .cart-item .remove-item:hover{transform:scale(1.2)}
 .cart-total{padding:20px 0;border-top:2px solid #00d4ff;margin-top:20px}
 .cart-total h3{color:#fff;display:flex;justify-content:space-between;font-size:1.1rem}
@@ -165,18 +136,11 @@ a{color:#00d4ff}
 .empty-cart{text-align:center;padding:40px 0;color:#6c6c8a}
 .empty-cart i{font-size:3rem;color:#00d4ff;margin-bottom:15px;opacity:.5}
 
-/* ===== ADMIN PANEL ===== */
+/* ADMIN */
 .admin-modal .modal-box{width:640px}
-.admin-tabs{display:flex;gap:8px;margin-bottom:15px;border-bottom:1px solid rgba(255,255,255,.1);padding-bottom:10px}
+.admin-tabs{display:flex;gap:8px;margin-bottom:15px;border-bottom:1px solid rgba(255,255,255,.1);padding-bottom:10px;flex-wrap:wrap}
 .admin-tab{padding:8px 16px;border:2px solid #ffaa00;border-radius:30px;background:transparent;color:#ffaa00;font-weight:500;cursor:pointer;transition:.3s;font-size:.85rem}
 .admin-tab:hover,.admin-tab.active{background:#ffaa00;color:#1a1a2e}
-.form-group{margin-bottom:12px}
-.form-group label{display:block;font-size:.82rem;color:#8a8aa8;margin-bottom:5px;font-weight:500}
-.form-group input,.form-group select,.form-group textarea{width:100%;padding:10px 14px;background:rgba(255,255,255,.08);border:1px solid #00d4ff;border-radius:10px;color:#fff;font-size:.9rem;outline:none;font-family:'Poppins',sans-serif}
-.form-group input:focus,.form-group select:focus,.form-group textarea:focus{border-color:#00d4ff;box-shadow:0 0 10px rgba(0,212,255,.3)}
-.form-group textarea{resize:vertical;min-height:60px}
-.form-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-@media(max-width:480px){.form-row{grid-template-columns:1fr}}
 .admin-product-item{display:flex;gap:10px;padding:10px;background:rgba(255,255,255,.05);border-radius:10px;margin-bottom:8px;align-items:center}
 .admin-product-item img{width:50px;height:50px;object-fit:cover;border-radius:8px;background:#0f0f1e}
 .admin-product-item .info{flex:1;min-width:0}
@@ -188,20 +152,14 @@ a{color:#00d4ff}
 .admin-product-item .actions button.del{border-color:#ff4444;color:#ff4444}
 .admin-product-item .actions button.del:hover{background:#ff4444;color:#fff}
 
-/* ===== ORDERS ===== */
+/* LIST ITEMS */
 .order-item{padding:12px;background:rgba(255,255,255,.05);border-radius:10px;margin-bottom:10px;border-left:3px solid #00d4ff}
 .order-item .order-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;font-size:.82rem}
-.order-item .order-head .oid{color:#00d4ff;font-weight:600}
-.order-item .order-head .status{padding:2px 10px;border-radius:20px;font-size:.7rem;font-weight:600}
-.order-item .order-head .status.pending{background:rgba(255,170,0,.25);color:#ffaa00}
-.order-item .order-head .status.confirmed{background:rgba(0,212,255,.25);color:#00d4ff}
-.order-item .order-head .status.delivered{background:rgba(40,167,69,.25);color:#28a745}
-.order-item .order-head .status.cancelled{background:rgba(220,53,69,.25);color:#dc3545}
+.order-item .order-head .oid{color:#00d4ff;font-weight:600;font-family:monospace}
 .order-item .order-body{font-size:.8rem;color:#c8c8e0;line-height:1.5}
 .order-item .order-body .items{margin:6px 0;padding:6px;background:rgba(0,0,0,.2);border-radius:6px;font-size:.75rem}
-.order-item select{padding:5px 10px;background:rgba(0,0,0,.3);border:1px solid #00d4ff;border-radius:6px;color:#fff;font-size:.75rem;margin-top:6px;cursor:pointer}
 
-/* ===== TOAST ===== */
+/* TOAST */
 .toast{position:fixed;bottom:30px;right:30px;padding:15px 25px;background:rgba(26,26,46,.95);border:2px solid #00d4ff;border-radius:10px;color:#fff;z-index:9999;display:none;animation:slideUp .5s ease;backdrop-filter:blur(10px);max-width:90%;font-size:.88rem}
 .toast.show{display:block}
 @keyframes slideUp{from{transform:translateY(100px);opacity:0}to{transform:translateY(0);opacity:1}}
@@ -210,12 +168,11 @@ a{color:#00d4ff}
 .back-to-top.show{opacity:1;visibility:visible}
 .back-to-top:hover{transform:translateY(-5px)}
 
-/* ===== FOOTER ===== */
+/* FOOTER */
 .footer{margin-top:40px;padding:25px 20px;background:rgba(0,0,0,.3);border-top:2px solid #00d4ff;text-align:center;font-size:.8rem;color:#8a8aa8}
 .footer .links{display:flex;gap:15px;justify-content:center;flex-wrap:wrap;margin-bottom:12px}
 .footer .links a{color:#00d4ff;text-decoration:none;cursor:pointer;transition:.3s}
 .footer .links a:hover{text-decoration:underline}
-.footer .grievance{margin-top:8px;color:#c8c8e0}
 
 @media(max-width:768px){
   .menu-toggle{display:block}
@@ -232,194 +189,55 @@ a{color:#00d4ff}
 <div id="toast" class="toast"></div>
 
 <!-- ============================================================
-     CONSENT NOTICE MODAL — DPDP Rule 3 (2027)
+     SYNC CODE MODAL (User's secret code)
      ============================================================ -->
-<div id="consentModal" class="modal-overlay">
+<div id="syncModal" class="modal-overlay">
   <div class="modal-box">
-    <div class="lang-toggle">
-      <button class="lang-btn active" id="langEn" onclick="setConsentLang('en')">English</button>
-      <button class="lang-btn" id="langHi" onclick="setConsentLang('hi')">हिन्दी</button>
+    <h2 style="justify-content:center"><i class="fas fa-sync-alt"></i> Your Sync Code</h2>
+    <p class="sub-text" style="text-align:center">यह आपका गुप्त कोड है — इसे संभाल कर रखें। दूसरे फोन/कंप्यूटर पर अपनी लिस्ट देखने के लिए यही कोड डालें।</p>
+    <div class="code-box">
+      <div class="code" id="mySyncCodeDisplay">------</div>
+      <div class="hint">📝 इसे screenshot या notes में save कर लें।<br>कोई नाम, ईमेल या फोन नहीं मांगा जाता — सिर्फ़ यह कोड।</div>
     </div>
-
-    <h2><i class="fas fa-shield-alt"></i> <span id="consentTitle">Data Consent Notice</span></h2>
-    <p class="sub-text" id="consentSub">Under the Digital Personal Data Protection Act, 2023 & DPDP Rules, 2025 (effective 14 May 2027), we need your consent before collecting your data.</p>
-
-    <div class="consent-list" id="consentBody">
-      <!-- Filled by JS based on language -->
-    </div>
-
-    <label class="consent-checkbox">
-      <input type="checkbox" id="consentCheckbox">
-      <span id="consentAgreeText">I have read and agree to the <a onclick="openPrivacyPolicy()" style="cursor:pointer">Privacy Policy</a>. I consent to the collection of my data for the purposes listed above.</span>
-    </label>
-
-    <button class="checkout-btn" id="consentBtn" onclick="acceptConsent()" disabled>✅ I Agree — Continue</button>
-    <button class="btn" style="width:100%;margin-top:8px;padding:10px;border:1px solid #6c6c8a;border-radius:30px;background:transparent;color:#6c6c8a;cursor:pointer" onclick="closeConsentModal()">Not now</button>
+    <button class="checkout-btn" onclick="copySyncCode()">📋 Copy Code</button>
+    <button class="btn" style="width:100%;margin-top:8px;padding:10px;border:1px solid #6c6c8a;border-radius:30px;background:transparent;color:#6c6c8a;cursor:pointer" onclick="closeModal('syncModal')">Close</button>
   </div>
 </div>
 
 <!-- ============================================================
-     AUTH MODAL
+     ENTER SYNC CODE MODAL
      ============================================================ -->
-<div id="authModal" class="modal-overlay">
-  <div class="modal-box auth-box">
-    <h2 style="justify-content:center"><i class="fas fa-user-circle"></i> Profile</h2>
-    <p class="sub-text">Sign in with Google to save your profile and place orders</p>
-
-    <div id="authContent">
-      <label class="consent-checkbox" style="text-align:left">
-        <input type="checkbox" id="authConsentCheck">
-        <span style="font-size:.82rem">I consent to my name, email, and photo being stored for account & order processing (as per <a onclick="openPrivacyPolicy()" style="cursor:pointer;color:#00d4ff">Privacy Policy</a>).</span>
-      </label>
-      <button class="google-btn" id="googleBtn" onclick="googleSignIn()" disabled>
-        <i class="fab fa-google" style="color:#ea4335"></i> Continue with Google
-      </button>
-    </div>
-
-    <div id="userInfo" style="display:none">
-      <div class="user-info">
-        <p class="name" id="userName">Loading...</p>
-        <p id="userEmail">Loading...</p>
-      </div>
-      <div class="profile-section">
-        <h3><i class="fas fa-shield-alt"></i> Your Data Rights (DPDP)</h3>
-        <button class="btn" onclick="openEditProfile()"><i class="fas fa-user-edit"></i> Edit Profile</button>
-        <button class="btn" onclick="downloadMyData()"><i class="fas fa-download"></i> Download My Data</button>
-        <button class="btn" onclick="downloadConsentReceipt()"><i class="fas fa-file-alt"></i> Consent Receipt</button>
-        <button class="btn" onclick="openNomineeModal()"><i class="fas fa-user-friends"></i> Nominate</button>
-        <button class="btn warn" onclick="withdrawConsent()"><i class="fas fa-ban"></i> Withdraw Consent</button>
-        <button class="btn danger" onclick="deleteMyAccount()"><i class="fas fa-trash"></i> Delete My Account</button>
-      </div>
-      <button class="logout-btn" onclick="logoutUser()"><i class="fas fa-sign-out-alt"></i> Logout</button>
-    </div>
-  </div>
-</div>
-
-<!-- ============================================================
-     EDIT PROFILE MODAL
-     ============================================================ -->
-<div id="editProfileModal" class="modal-overlay">
+<div id="enterCodeModal" class="modal-overlay">
   <div class="modal-box">
-    <h2><i class="fas fa-user-edit"></i> Edit Profile</h2>
-    <p class="sub-text">You can change your display name. Your email (from Google) cannot be changed.</p>
+    <h2 style="justify-content:center"><i class="fas fa-key"></i> Enter Sync Code</h2>
+    <p class="sub-text" style="text-align:center">दूसरे फोन/कंप्यूटर पर बनी लिस्ट यहाँ लाने के लिए अपना Sync Code डालें।</p>
     <div class="form-group">
-      <label>Display Name</label>
-      <input type="text" id="editNameInput" placeholder="Your name" maxlength="50">
+      <label>Sync Code</label>
+      <input type="text" id="enterCodeInput" placeholder="SHOP-XXXXXX" style="text-transform:uppercase;font-family:monospace;font-size:1.1rem;letter-spacing:1px;text-align:center" maxlength="20">
     </div>
-    <div class="form-group">
-      <label>Email (read-only)</label>
-      <input type="email" id="editEmailInput" disabled style="opacity:.6">
-    </div>
-    <button class="checkout-btn" onclick="saveProfileName()">💾 Save Name</button>
-    <button class="btn" style="width:100%;margin-top:8px;padding:10px;border:1px solid #6c6c8a;border-radius:30px;background:transparent;color:#6c6c8a;cursor:pointer" onclick="closeModal('editProfileModal')">Cancel</button>
+    <button class="checkout-btn" onclick="loadListByCode()">📥 Load My List</button>
+    <button class="btn" style="width:100%;margin-top:8px;padding:10px;border:1px solid #6c6c8a;border-radius:30px;background:transparent;color:#6c6c8a;cursor:pointer" onclick="closeModal('enterCodeModal')">Cancel</button>
   </div>
 </div>
 
 <!-- ============================================================
-     NOMINEE MODAL — DPDP Sec 15 / Rule 14
+     ADMIN LOGIN (Code only — no Google)
      ============================================================ -->
-<div id="nomineeModal" class="modal-overlay">
+<div id="adminLoginModal" class="modal-overlay">
   <div class="modal-box">
-    <h2><i class="fas fa-user-friends"></i> Nominate Someone</h2>
-    <p class="sub-text">Under DPDP Act Section 15, you can nominate a person to exercise your data rights in case of death or incapacity.</p>
+    <h2 style="justify-content:center"><i class="fas fa-lock"></i> Admin Login</h2>
+    <p class="sub-text" style="text-align:center">Enter the secret Admin Code to open the panel.</p>
     <div class="form-group">
-      <label>Nominee Name *</label>
-      <input type="text" id="nomineeName" placeholder="Full name" maxlength="60">
+      <label>Admin Code</label>
+      <input type="password" id="adminCodeInput" placeholder="Enter admin code" style="font-family:monospace;letter-spacing:1px" maxlength="40">
     </div>
-    <div class="form-group">
-      <label>Nominee Email *</label>
-      <input type="email" id="nomineeEmail" placeholder="nominee@example.com">
-    </div>
-    <div class="form-group">
-      <label>Nominee Phone (optional)</label>
-      <input type="tel" id="nomineePhone" placeholder="+91..." maxlength="15">
-    </div>
-    <button class="checkout-btn" onclick="saveNominee()">💾 Save Nominee</button>
-    <button class="btn" style="width:100%;margin-top:8px;padding:10px;border:1px solid #6c6c8a;border-radius:30px;background:transparent;color:#6c6c8a;cursor:pointer" onclick="closeModal('nomineeModal')">Cancel</button>
+    <button class="checkout-btn" onclick="verifyAdminCode()">🔓 Unlock Admin</button>
+    <button class="btn" style="width:100%;margin-top:8px;padding:10px;border:1px solid #6c6c8a;border-radius:30px;background:transparent;color:#6c6c8a;cursor:pointer" onclick="closeModal('adminLoginModal')">Cancel</button>
   </div>
 </div>
 
 <!-- ============================================================
-     PRIVACY POLICY MODAL
-     ============================================================ -->
-<div id="privacyModal" class="modal-overlay">
-  <div class="modal-box" style="width:600px">
-    <h2><i class="fas fa-file-contract"></i> Privacy Policy</h2>
-    <div class="consent-list" style="max-height:55vh;overflow-y:auto">
-      <h4>1. Data We Collect</h4>
-      <ul>
-        <li>Name, email, profile photo (from Google Sign-In)</li>
-        <li>Order history (products, total, timestamp)</li>
-        <li>Cart contents (stored locally in your browser)</li>
-        <li>Consent records (version, timestamp, purposes)</li>
-        <li>Nominee details (if you provide them)</li>
-      </ul>
-      <h4>2. How We Use It</h4>
-      <ul>
-        <li>Create and manage your account</li>
-        <li>Process and deliver orders</li>
-        <li>Send order updates</li>
-        <li>Comply with legal/tax obligations</li>
-      </ul>
-      <h4>3. Legal Basis</h4>
-      <ul>
-        <li>Your explicit consent (Section 6, DPDP Act 2023)</li>
-        <li>Legal obligations (tax, order records)</li>
-      </ul>
-      <h4>4. Data Sharing</h4>
-      <ul>
-        <li>Firebase (Google) — hosting & database (data processor)</li>
-        <li>We do NOT sell your data to third parties</li>
-      </ul>
-      <h4>5. Your Rights (DPDP Act 2023, effective 2027)</h4>
-      <ul>
-        <li><strong>Access</strong> — download all your data (JSON)</li>
-        <li><strong>Correction</strong> — edit your name</li>
-        <li><strong>Erasure</strong> — delete your account</li>
-        <li><strong>Withdraw Consent</strong> — anytime, as easy as giving</li>
-        <li><strong>Nominate</strong> — choose someone for your data rights</li>
-        <li><strong>Grievance</strong> — contact our Grievance Officer</li>
-      </ul>
-      <h4>6. Data Retention</h4>
-      <ul>
-        <li>Account data: until account deletion</li>
-        <li>Order records: 1 year (legal/tax)</li>
-        <li>Consent records: 3 years after withdrawal (audit)</li>
-      </ul>
-      <h4>7. Cross-Border Transfer</h4>
-      <ul>
-        <li>Data is stored on Firebase (Google Cloud) — may be processed outside India</li>
-        <li>Only to countries permitted by the Central Government under DPDP Rule 15</li>
-      </ul>
-      <h4>8. Security</h4>
-      <ul>
-        <li>HTTPS encryption (Firebase)</li>
-        <li>Secure authentication via Google</li>
-        <li>Access control on database</li>
-      </ul>
-      <h4>9. Children's Data</h4>
-      <ul>
-        <li>Users under 18 need parental consent (Section 9)</li>
-        <li>We do not knowingly collect data from children without consent</li>
-      </ul>
-      <h4>10. Grievance Officer (DPDP Rule 13)</h4>
-      <ul>
-        <li>Name: <strong>Suraj</strong></li>
-        <li>Email: <strong>suraj@example.com</strong> (replace with your email)</li>
-        <li>Response time: within 30 days</li>
-      </ul>
-      <h4>11. Data Protection Officer (DPO)</h4>
-      <ul>
-        <li>Email: <strong>dpo@example.com</strong> (replace with your email)</li>
-        <li>Appointed for Significant Data Fiduciary compliance (Rule 9)</li>
-      </ul>
-    </div>
-    <button class="checkout-btn" onclick="closeModal('privacyModal')">Close</button>
-  </div>
-</div>
-
-<!-- ============================================================
-     ADMIN PANEL MODAL
+     ADMIN PANEL
      ============================================================ -->
 <div id="adminModal" class="modal-overlay admin-modal">
   <div class="modal-box">
@@ -430,17 +248,16 @@ a{color:#00d4ff}
 
     <div class="admin-tabs">
       <button class="admin-tab active" id="tabProducts" onclick="switchAdminTab('products')">📦 Products</button>
-      <button class="admin-tab" id="tabOrders" onclick="switchAdminTab('orders')">📋 Orders</button>
+      <button class="admin-tab" id="tabLists" onclick="switchAdminTab('lists')">📋 Saved Lists</button>
       <button class="admin-tab" id="tabAdd" onclick="switchAdminTab('add')">➕ Add Product</button>
-      <button class="admin-tab" id="tabCompliance" onclick="switchAdminTab('compliance')">🛡️ Compliance</button>
     </div>
 
     <div id="adminProducts">
       <div id="adminProductList"><p style="color:#6c6c8a;text-align:center;padding:20px">Loading...</p></div>
     </div>
 
-    <div id="adminOrders" style="display:none">
-      <div id="adminOrderList"><p style="color:#6c6c8a;text-align:center;padding:20px">Loading...</p></div>
+    <div id="adminLists" style="display:none">
+      <div id="adminListContainer"><p style="color:#6c6c8a;text-align:center;padding:20px">Loading...</p></div>
     </div>
 
     <div id="adminAdd" style="display:none">
@@ -469,37 +286,19 @@ a{color:#00d4ff}
         </select>
       </div>
       <div class="form-group">
-        <label>Image URL (paste image link — free, no upload)</label>
+        <label>Image URL</label>
         <input type="url" id="prodImage" placeholder="https://...">
       </div>
       <div class="form-group">
         <label>Description (optional)</label>
         <textarea id="prodDesc" placeholder="Short description..." maxlength="200"></textarea>
       </div>
-      <label class="consent-checkbox" style="margin:8px 0">
-        <input type="checkbox" id="prodIsNew">
-        <span>Mark as "NEW"</span>
+      <label style="display:flex;align-items:center;gap:10px;margin:8px 0;font-size:.85rem">
+        <input type="checkbox" id="prodIsNew" style="width:18px;height:18px;accent-color:#00d4ff">
+        Mark as "NEW"
       </label>
       <button class="checkout-btn" onclick="saveProduct()">💾 Save Product</button>
       <button class="btn" style="width:100%;margin-top:8px;padding:10px;border:1px solid #6c6c8a;border-radius:30px;background:transparent;color:#6c6c8a;cursor:pointer" onclick="switchAdminTab('products')">Cancel</button>
-    </div>
-
-    <!-- Compliance tab — DPDP 2027 -->
-    <div id="adminCompliance" style="display:none">
-      <h3 style="color:#ffaa00;font-size:1rem;margin-bottom:10px"><i class="fas fa-shield-alt"></i> DPDP Compliance (Effective 14 May 2027)</h3>
-      <div class="consent-list" style="font-size:.82rem">
-        <h4>📋 Grievance Officer</h4>
-        <ul><li>Name: Suraj</li><li>Email: suraj@example.com</li><li>Response: within 30 days (Rule 13)</li></ul>
-        <h4>🛡️ Data Protection Officer (DPO)</h4>
-        <ul><li>Email: dpo@example.com</li><li>Appointed as per Rule 9 (Significant Data Fiduciary)</li></ul>
-        <h4>📅 Consent Version</h4>
-        <ul><li>Current: <strong id="adminConsentVersion">1.0</strong></li><li>Last updated: <strong id="adminConsentDate">—</strong></li></ul>
-        <h4>⚠️ Breach Notification (Rule 7)</h4>
-        <ul><li>Must notify Data Protection Board + affected users within <strong>72 hours</strong></li><li>Use the button below to log a breach incident</li></ul>
-      </div>
-      <button class="btn warn" style="width:100%;margin-top:10px" onclick="logBreachIncident()"><i class="fas fa-exclamation-triangle"></i> Log Breach Incident</button>
-      <button class="btn" style="width:100%;margin-top:8px" onclick="exportConsentLog()"><i class="fas fa-download"></i> Export Consent Log (CSV)</button>
-      <button class="btn" style="width:100%;margin-top:8px" onclick="runRetentionCleanup()"><i class="fas fa-broom"></i> Run Retention Cleanup</button>
     </div>
   </div>
 </div>
@@ -510,8 +309,8 @@ a{color:#00d4ff}
 <nav class="navbar">
   <div class="logo-section">
     <div class="logo">
-      <i class="fas fa-graduation-cap"></i>
-      <div><h1>SURAJ AI</h1><span style="font-size:.7rem;color:#00d4ff">Shop & Learn</span></div>
+      <i class="fas fa-clipboard-list"></i>
+      <div><h1>SURAJ AI</h1><span style="font-size:.7rem;color:#00d4ff">Smart Shopping List</span></div>
     </div>
     <div class="social-media">
       <a href="https://www.instagram.com/backlock_2024?igsh=MWMzc29leG45dmJqbQ==" class="social-icon" title="Instagram" target="_blank" rel="noopener"><i class="fab fa-instagram"></i></a>
@@ -525,25 +324,23 @@ a{color:#00d4ff}
   </div>
   <div class="nav-links" id="navLinks">
     <a onclick="navigateTo('home')"><i class="fas fa-home"></i> Home</a>
-    <a onclick="joinWhatsApp()"><i class="fab fa-whatsapp"></i> WhatsApp</a>
-    <a class="cart-link" onclick="toggleCart()"><i class="fas fa-shopping-cart"></i> Cart <span class="cart-count" id="cartCount">0</span></a>
-    <a class="admin-btn" id="adminBtn" onclick="openAdmin()" style="display:none"><i class="fas fa-cog"></i> Admin</a>
-    <a class="premium-btn" onclick="openProfile()" id="profileBtn">
-      <i class="fas fa-user"></i> <span id="userBtnText">Profile</span>
-    </a>
+    <a class="cart-link" onclick="toggleCart()"><i class="fas fa-list"></i> My List <span class="cart-count" id="cartCount">0</span></a>
+    <a onclick="openSyncCodeModal()"><i class="fas fa-sync-alt"></i> Sync Code</a>
+    <a onclick="openEnterCodeModal()"><i class="fas fa-key"></i> Load List</a>
+    <a class="admin-btn" onclick="openAdminLogin()"><i class="fas fa-cog"></i> Admin</a>
   </div>
   <div class="menu-toggle" onclick="toggleMenu()"><i class="fas fa-bars"></i></div>
 </nav>
 
 <!-- ============================================================
-     MAIN CONTAINER
+     MAIN
      ============================================================ -->
 <div class="main-container">
   <div id="homeSection">
     <div class="hero-section">
-      <h1>Welcome to SURAJ AI Store</h1>
-      <p>Discover premium products at the best prices</p>
-      <button class="whatsapp-btn" onclick="joinWhatsApp()"><i class="fab fa-whatsapp"></i> Join WhatsApp Group</button>
+      <h1>Plan Your Shopping List</h1>
+      <p>Add products to your list from home — check it at the shop so you never forget anything!</p>
+      <div class="code-display" id="heroSyncCode" onclick="openSyncCodeModal()" title="Click to view your Sync Code">SYNC: ------</div>
     </div>
 
     <div class="search-filter-section">
@@ -568,50 +365,36 @@ a{color:#00d4ff}
 </div>
 
 <!-- ============================================================
-     CART SIDEBAR
+     LIST SIDEBAR
      ============================================================ -->
 <div id="cartSidebar" class="cart-sidebar">
   <div class="cart-header">
-    <h2><i class="fas fa-shopping-cart"></i> Your Cart</h2>
+    <h2><i class="fas fa-list"></i> My Shopping List</h2>
     <span class="close-cart" onclick="toggleCart()"><i class="fas fa-times"></i></span>
   </div>
-  <div id="cartItems"><div class="empty-cart"><i class="fas fa-shopping-bag"></i><p>Your cart is empty</p></div></div>
+  <div id="cartItems"><div class="empty-cart"><i class="fas fa-clipboard-list"></i><p>Your list is empty</p></div></div>
   <div class="cart-total" id="cartTotalSection" style="display:none">
     <h3>Total: <span id="cartTotal">₹0</span></h3>
-    <button class="checkout-btn" onclick="checkout()">Proceed to Checkout</button>
+    <button class="checkout-btn" onclick="saveList()">💾 Save List & Copy</button>
   </div>
 </div>
 
 <button class="back-to-top" id="backToTop" onclick="window.scrollTo({top:0,behavior:'smooth'})"><i class="fas fa-arrow-up"></i></button>
 
-<!-- ============================================================
-     FOOTER
-     ============================================================ -->
 <footer class="footer">
   <div class="links">
-    <a onclick="openPrivacyPolicy()">Privacy Policy</a>
-    <a onclick="openConsentModal()">Data Consent</a>
-    <a onclick="openProfile()">Your Data Rights</a>
-    <a onclick="joinWhatsApp()">Contact Us</a>
+    <a onclick="openSyncCodeModal()">Your Sync Code</a>
+    <a onclick="openEnterCodeModal()">Load List</a>
   </div>
-  <div class="grievance">
-    <strong>Grievance Officer (DPDP Rule 13):</strong> Suraj — suraj@example.com — response within 30 days
-  </div>
-  <div class="grievance" style="margin-top:4px">
-    <strong>Data Protection Officer:</strong> dpo@example.com
-  </div>
-  <p style="margin-top:10px">© 2025 SURAJ AI. DPDP Act 2023 & DPDP Rules 2025 compliant. Full compliance effective 14 May 2027.</p>
+  <p style="margin-top:10px">© 2025 SURAJ AI. No personal data collected.</p>
 </footer>
 
-<!-- ============================================================
-     JAVASCRIPT
-     ============================================================ -->
 <script>
 /* ============================================================
-   ⚙️ CONFIGURATION
+   CONFIG
    ============================================================ */
 const firebaseConfig = {
- apiKey: "AIzaSyDQLJxO6Pq-DHRPQ9qQCMQFSowWanMIbk4",
+  apiKey: "AIzaSyDQLJxO6Pq-DHRPQ9qQCMQFSowWanMIbk4",
   authDomain: "offlineshoppingsb2.firebaseapp.com",
   databaseURL: "https://offlineshoppingsb2-default-rtdb.firebaseio.com",
   projectId: "offlineshoppingsb2",
@@ -621,91 +404,91 @@ const firebaseConfig = {
   measurementId: "G-W49E5GTLMJ"
 };
 
-const ADMIN_EMAILS = ["your-admin-email@gmail.com"];
-const CONSENT_VERSION = "2.0"; // bumped for DPDP 2027
-const CONSENT_EFFECTIVE_DATE = "2027-05-14";
-const WHATSAPP_LINK = "https://chat.whatsapp.com/YOUR_GROUP_LINK";
-const GRIEVANCE_EMAIL = "suraj@example.com";
-const DPO_EMAIL = "dpo@example.com";
-const RETENTION_DAYS_ORDER = 365;
+// यहाँ अपना गुप्त Admin Code बदलें
+const ADMIN_CODE = "suraj123";
 
-/* ============================================================
-   INIT FIREBASE
-   ============================================================ */
 firebase.initializeApp(firebaseConfig);
 const db = firebase.database();
-const auth = firebase.auth();
-const googleProvider = new firebase.auth.GoogleAuthProvider();
 
-/* ============================================================
-   GLOBAL STATE
-   ============================================================ */
-let currentUser = null;
-let userProfile = null;
 let cart = JSON.parse(localStorage.getItem('cart') || '[]');
 let allProducts = [];
 let currentCategory = 'all';
 let searchQuery = '';
-let consentGranted = localStorage.getItem('dpdp_consent') === 'true';
-let consentLang = 'en';
+let syncCode = localStorage.getItem('sync_code') || '';
 
 /* ============================================================
-   CONSENT TEXT — EN / HI (Rule 3(2): available in all languages)
+   SYNC CODE GENERATION
    ============================================================ */
-const CONSENT_TEXTS = {
-  en: {
-    title: "Data Consent Notice",
-    sub: "Under the Digital Personal Data Protection Act, 2023 & DPDP Rules, 2025 (effective 14 May 2027), we need your consent before collecting your data.",
-    agree: 'I have read and agree to the <a onclick="openPrivacyPolicy()" style="cursor:pointer">Privacy Policy</a>. I consent to the collection of my data for the purposes listed above.',
-    body: `
-      <h4><i class="fas fa-database"></i> Data we collect (via Google Sign-In)</h4>
-      <ul><li>Your display name</li><li>Your email address</li><li>Your profile photo URL</li><li>Optional: nominee name, email, phone</li></ul>
-      <h4><i class="fas fa-bullseye"></i> Purpose</h4>
-      <ul><li>Create and manage your account</li><li>Process and deliver your orders</li><li>Send order-related updates</li><li>Comply with legal/tax obligations</li></ul>
-      <h4><i class="fas fa-clock"></i> Retention</h4>
-      <ul><li>Account data: until you delete your account</li><li>Order records: 1 year (legal/tax compliance)</li><li>Consent records: 3 years after withdrawal (audit)</li></ul>
-      <h4><i class="fas fa-user-check"></i> Your Rights (DPDP Sec 12-15)</h4>
-      <ul><li>Access, Correct, Erase your data</li><li>Withdraw consent anytime — as easy as giving</li><li>Nominate someone for your data</li><li>File a grievance (response within 30 days)</li></ul>
-      <h4><i class="fas fa-globe"></i> Cross-Border Transfer</h4>
-      <ul><li>Data stored on Firebase (Google Cloud) — may be processed outside India, only to countries permitted under DPDP Rule 15</li></ul>
-      <h4><i class="fas fa-child"></i> Children's Data</h4>
-      <ul><li>Users under 18 need parental consent (Sec 9)</li></ul>
-      <h4><i class="fas fa-user-shield"></i> Grievance Officer</h4>
-      <ul><li>Email: <strong>${GRIEVANCE_EMAIL}</strong></li><li>Response: within 30 days</li></ul>
-    `
-  },
-  hi: {
-    title: "डेटा सहमति नोटिस",
-    sub: "डिजिटल पर्सनल डेटा प्रोटेक्शन एक्ट, 2023 और DPDP नियम, 2025 (14 मई 2027 से प्रभावी) के तहत, हमें आपका डेटा एकत्र करने से पहले आपकी सहमति चाहिए।",
-    agree: 'मैंने <a onclick="openPrivacyPolicy()" style="cursor:pointer">प्राइवेसी पॉलिसी</a> पढ़ ली है और सहमत हूँ। मैं ऊपर बताए गए उद्देश्यों के लिए अपने डेटा के संग्रह की सहमति देता/देती हूँ।',
-    body: `
-      <h4><i class="fas fa-database"></i> हम कौन सा डेटा लेते हैं (Google Sign-In से)</h4>
-      <ul><li>आपका डिस्प्ले नाम</li><li>आपका ईमेल पता</li><li>आपकी प्रोफ़ाइल फ़ोटो URL</li><li>वैकल्पिक: नामांकित व्यक्ति का नाम, ईमेल, फ़ोन</li></ul>
-      <h4><i class="fas fa-bullseye"></i> उद्देश्य</h4>
-      <ul><li>खाता बनाना और प्रबंधित करना</li><li>ऑर्डर प्रोसेस और डिलीवर करना</li><li>ऑर्डर से जुड़े अपडेट भेजना</li><li>कानूनी/टैक्स दायित्वों का पालन</li></ul>
-      <h4><i class="fas fa-clock"></i> डेटा प्रतिधारण</h4>
-      <ul><li>खाता डेटा: जब तक आप खाता नहीं हटाते</li><li>ऑर्डर रिकॉर्ड: 1 वर्ष (कानूनी/टैक्स)</li><li>सहमति रिकॉर्ड: सहमति वापस लेने के 3 वर्ष बाद तक (ऑडिट)</li></ul>
-      <h4><i class="fas fa-user-check"></i> आपके अधिकार (DPDP धारा 12-15)</h4>
-      <ul><li>डेटा देखना, सुधारना, मिटाना</li><li>सहमति कभी भी वापस लेना — जितना आसान देना उतना आसान</li><li>किसी को नामांकित करना</li><li>शिकायत दर्ज करना (30 दिन में समाधान)</li></ul>
-      <h4><i class="fas fa-globe"></i> सीमा पार ट्रांसफर</h4>
-      <ul><li>डेटा Firebase (Google Cloud) पर — भारत के बाहर प्रोसेस हो सकता है, केवल DPDP नियम 15 के तहत अनुमत देशों में</li></ul>
-      <h4><i class="fas fa-child"></i> बच्चों का डेटा</h4>
-      <ul><li>18 वर्ष से कम उम्र के उपयोगकर्ताओं को माता-पिता की सहमति चाहिए (धारा 9)</li></ul>
-      <h4><i class="fas fa-user-shield"></i> शिकायत निवारण अधिकारी</h4>
-      <ul><li>ईमेल: <strong>${GRIEVANCE_EMAIL}</strong></li><li>जवाब: 30 दिनों में</li></ul>
-    `
-  }
-};
+function generateSyncCode() {
+  const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+  let code = 'SHOP-';
+  for (let i = 0; i < 6; i++) code += chars[Math.floor(Math.random() * chars.length)];
+  return code;
+}
 
-function setConsentLang(lang) {
-  consentLang = lang;
-  document.getElementById('langEn').classList.toggle('active', lang === 'en');
-  document.getElementById('langHi').classList.toggle('active', lang === 'hi');
-  const t = CONSENT_TEXTS[lang];
-  document.getElementById('consentTitle').textContent = t.title;
-  document.getElementById('consentSub').textContent = t.sub;
-  document.getElementById('consentBody').innerHTML = t.body;
-  document.getElementById('consentAgreeText').innerHTML = t.agree;
+function ensureSyncCode() {
+  if (!syncCode) {
+    syncCode = generateSyncCode();
+    localStorage.setItem('sync_code', syncCode);
+  }
+  updateSyncCodeUI();
+  return syncCode;
+}
+
+function updateSyncCodeUI() {
+  const el = document.getElementById('mySyncCodeDisplay');
+  if (el) el.textContent = syncCode || '------';
+  const hero = document.getElementById('heroSyncCode');
+  if (hero) hero.textContent = 'SYNC: ' + (syncCode || '------');
+}
+
+function openSyncCodeModal() {
+  ensureSyncCode();
+  document.getElementById('mySyncCodeDisplay').textContent = syncCode;
+  document.getElementById('syncModal').classList.add('active');
+}
+
+function copySyncCode() {
+  if (!syncCode) return;
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(syncCode).then(() => showToast('✅ Sync Code copied!'));
+  } else {
+    showToast('⚠️ Copy failed — manually note it down', true);
+  }
+}
+
+function openEnterCodeModal() {
+  document.getElementById('enterCodeInput').value = '';
+  document.getElementById('enterCodeModal').classList.add('active');
+}
+
+/* ============================================================
+   LOAD LIST FROM SYNC CODE (Firebase)
+   ============================================================ */
+function loadListByCode() {
+  const input = document.getElementById('enterCodeInput').value.trim().toUpperCase();
+  if (!input) return showToast('⚠️ Please enter a Sync Code', true);
+  if (!input.startsWith('SHOP-')) return showToast('⚠️ Code must start with SHOP-', true);
+
+  showToast('⏳ Loading your list...');
+  db.ref('lists/' + input).once('value').then(snap => {
+    const data = snap.val();
+    if (!data || !data.items || data.items.length === 0) {
+      showToast('❌ No list found for this code', true);
+      return;
+    }
+    // Load items into local cart
+    cart = data.items.map(i => ({ ...i, bought: !!i.bought }));
+    localStorage.setItem('cart', JSON.stringify(cart));
+    // Set this device's sync code to the loaded one
+    syncCode = input;
+    localStorage.setItem('sync_code', syncCode);
+    updateSyncCodeUI();
+    updateCartUI();
+    closeModal('enterCodeModal');
+    toggleCart();
+    showToast('✅ List loaded from ' + input);
+  }).catch(err => showToast('❌ Load failed: ' + err.message, true));
 }
 
 /* ============================================================
@@ -721,360 +504,16 @@ function showToast(msg, isError = false) {
 }
 
 /* ============================================================
-   CONSENT FLOW (DPDP Sec 5-6, Rule 3)
-   ============================================================ */
-document.getElementById('consentCheckbox').addEventListener('change', function() {
-  document.getElementById('consentBtn').disabled = !this.checked;
-});
-
-function openConsentModal() {
-  setConsentLang(consentLang);
-  document.getElementById('consentModal').classList.add('active');
-}
-function closeConsentModal() {
-  document.getElementById('consentModal').classList.remove('active');
-}
-
-function acceptConsent() {
-  consentGranted = true;
-  localStorage.setItem('dpdp_consent', 'true');
-  localStorage.setItem('dpdp_consent_version', CONSENT_VERSION);
-  localStorage.setItem('dpdp_consent_time', new Date().toISOString());
-  closeConsentModal();
-  showToast('✅ Consent recorded. You can now sign in.');
-  if (currentUser) recordConsentInDB(currentUser);
-}
-
-function recordConsentInDB(user) {
-  if (!user) return;
-  db.ref('users/' + user.uid + '/consent').set({
-    version: CONSENT_VERSION,
-    effectiveDate: CONSENT_EFFECTIVE_DATE,
-    granted: true,
-    timestamp: new Date().toISOString(),
-    language: consentLang,
-    purposes: [
-      'account_creation',
-      'order_processing',
-      'communication',
-      'legal_compliance'
-    ],
-    userAgent: navigator.userAgent,
-    ipHash: 'client-side-not-captured' // we don't collect IP for privacy
-  });
-  // Also write to consent audit log
-  db.ref('consent_log').push({
-    userId: user.uid,
-    email: user.email || '',
-    action: 'granted',
-    version: CONSENT_VERSION,
-    timestamp: new Date().toISOString(),
-    language: consentLang
-  });
-}
-
-// Show consent modal on first visit
-if (!consentGranted) {
-  setTimeout(() => openConsentModal(), 500);
-}
-
-/* ============================================================
-   AUTH
-   ============================================================ */
-document.getElementById('authConsentCheck').addEventListener('change', function() {
-  document.getElementById('googleBtn').disabled = !this.checked;
-});
-
-function googleSignIn() {
-  if (!document.getElementById('authConsentCheck').checked) {
-    showToast('⚠️ Please check the consent box first', true);
-    return;
-  }
-  auth.signInWithPopup(googleProvider)
-    .then(result => {
-      currentUser = result.user;
-      return ensureUserProfile(currentUser);
-    })
-    .then(() => {
-      recordConsentInDB(currentUser);
-      updateProfileUI();
-      showToast('✅ Welcome ' + (userProfile?.displayName || currentUser.displayName) + '! 🎉');
-      closeModal('authModal');
-    })
-    .catch(err => {
-      showToast('❌ Sign-in failed: ' + err.message, true);
-    });
-}
-
-function ensureUserProfile(user) {
-  const uid = user.uid;
-  return db.ref('users/' + uid).once('value').then(snap => {
-    const existing = snap.val();
-    if (!existing) {
-      const profile = {
-        displayName: user.displayName || 'User',
-        email: user.email || '',
-        photoURL: user.photoURL || '',
-        createdAt: new Date().toISOString(),
-        lastLogin: new Date().toISOString(),
-        consent: {
-          version: CONSENT_VERSION,
-          effectiveDate: CONSENT_EFFECTIVE_DATE,
-          granted: true,
-          timestamp: new Date().toISOString(),
-          language: consentLang,
-          purposes: ['account_creation', 'order_processing', 'communication', 'legal_compliance']
-        }
-      };
-      return db.ref('users/' + uid).set(profile).then(() => profile);
-    } else {
-      return db.ref('users/' + uid).update({
-        lastLogin: new Date().toISOString(),
-        email: user.email || existing.email || '',
-        photoURL: user.photoURL || existing.photoURL || ''
-      }).then(() => ({ ...existing, lastLogin: new Date().toISOString() }));
-    }
-  }).then(profile => {
-    userProfile = profile;
-    return profile;
-  });
-}
-
-function logoutUser() {
-  auth.signOut().then(() => {
-    currentUser = null;
-    userProfile = null;
-    updateProfileUI();
-    closeModal('authModal');
-    showToast('👋 Logged out');
-  });
-}
-
-/* ============================================================
-   PROFILE UI
-   ============================================================ */
-function openProfile() {
-  document.getElementById('authModal').classList.add('active');
-  updateProfileUI();
-}
-
-function updateProfileUI() {
-  const authContent = document.getElementById('authContent');
-  const userInfo = document.getElementById('userInfo');
-  const profileBtn = document.getElementById('profileBtn');
-  const adminBtn = document.getElementById('adminBtn');
-
-  if (currentUser) {
-    authContent.style.display = 'none';
-    userInfo.style.display = 'block';
-    const name = userProfile?.displayName || currentUser.displayName || 'User';
-    document.getElementById('userName').textContent = name;
-    document.getElementById('userEmail').textContent = currentUser.email || '';
-    profileBtn.innerHTML = '<i class="fas fa-user"></i> ' + name;
-    adminBtn.style.display = ADMIN_EMAILS.includes(currentUser.email) ? 'inline-block' : 'none';
-  } else {
-    authContent.style.display = 'block';
-    userInfo.style.display = 'none';
-    profileBtn.innerHTML = '<i class="fas fa-user"></i> Profile';
-    adminBtn.style.display = 'none';
-  }
-}
-
-/* ============================================================
-   EDIT PROFILE
-   ============================================================ */
-function openEditProfile() {
-  if (!currentUser) return;
-  document.getElementById('editNameInput').value = userProfile?.displayName || currentUser.displayName || '';
-  document.getElementById('editEmailInput').value = currentUser.email || '';
-  document.getElementById('editProfileModal').classList.add('active');
-}
-
-function saveProfileName() {
-  if (!currentUser) return;
-  const newName = document.getElementById('editNameInput').value.trim();
-  if (!newName || newName.length < 2) {
-    showToast('⚠️ Name must be at least 2 characters', true);
-    return;
-  }
-  db.ref('users/' + currentUser.uid + '/displayName').set(newName).then(() => {
-    if (userProfile) userProfile.displayName = newName;
-    updateProfileUI();
-    closeModal('editProfileModal');
-    showToast('✅ Name updated');
-  }).catch(err => showToast('❌ ' + err.message, true));
-}
-
-/* ============================================================
-   DATA RIGHTS (DPDP Sec 12-15)
-   ============================================================ */
-
-// Right to Access — JSON export
-function downloadMyData() {
-  if (!currentUser) return;
-  showToast('⏳ Preparing your data...');
-  const uid = currentUser.uid;
-  Promise.all([
-    db.ref('users/' + uid).once('value'),
-    db.ref('orders').orderByChild('userId').equalTo(uid).once('value')
-  ]).then(([userSnap, orderSnap]) => {
-    const data = {
-      exportedAt: new Date().toISOString(),
-      exportVersion: '2.0',
-      dpdpCompliance: 'DPDP Act 2023 + Rules 2025',
-      profile: userSnap.val() || {},
-      orders: orderSnap.val() || {}
-    };
-    const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = 'my-data-' + uid + '.json';
-    document.body.appendChild(a);
-    a.click();
-    document.body.removeChild(a);
-    URL.revokeObjectURL(url);
-    showToast('✅ Data downloaded');
-  }).catch(err => showToast('❌ ' + err.message, true));
-}
-
-// Consent receipt — Rule 3(3)
-function downloadConsentReceipt() {
-  if (!currentUser) return;
-  db.ref('users/' + currentUser.uid + '/consent').once('value').then(snap => {
-    const c = snap.val() || {};
-    const receipt = {
-      receiptType: 'Consent Receipt',
-      generatedAt: new Date().toISOString(),
-      dataPrincipal: {
-        name: userProfile?.displayName || currentUser.displayName,
-        email: currentUser.email,
-        uid: currentUser.uid
-      },
-      consent: c,
-      grievanceOfficer: { email: GRIEVANCE_EMAIL },
-      dpo: { email: DPO_EMAIL },
-      rights: ['access', 'correction', 'erasure', 'withdraw', 'nominate', 'grievance']
-    };
-    const blob = new Blob([JSON.stringify(receipt, null, 2)], { type: 'application/json' });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = 'consent-receipt-' + currentUser.uid + '.json';
-    document.body.appendChild(a);
-    a.click();
-    document.body.removeChild(a);
-    URL.revokeObjectURL(url);
-    showToast('✅ Consent receipt downloaded');
-  });
-}
-
-// Withdraw consent — Sec 6(4)-(5)
-function withdrawConsent() {
-  if (!currentUser) return;
-  if (!confirm('⚠️ Withdrawing consent will stop order processing and may limit your account.\n\nYou can re-consent anytime.\n\nContinue?')) return;
-  const uid = currentUser.uid;
-  db.ref('users/' + uid + '/consent').update({
-    granted: false,
-    withdrawnAt: new Date().toISOString()
-  }).then(() => {
-    db.ref('consent_log').push({
-      userId: uid,
-      email: currentUser.email || '',
-      action: 'withdrawn',
-      version: CONSENT_VERSION,
-      timestamp: new Date().toISOString()
-    });
-    consentGranted = false;
-    localStorage.removeItem('dpdp_consent');
-    showToast('✅ Consent withdrawn. You can re-consent anytime.');
-    closeModal('authModal');
-  }).catch(err => showToast('❌ ' + err.message, true));
-}
-
-// Nomination — Sec 15 / Rule 14
-function openNomineeModal() {
-  if (!currentUser) return;
-  db.ref('users/' + currentUser.uid + '/nominee').once('value').then(snap => {
-    const n = snap.val() || {};
-    document.getElementById('nomineeName').value = n.name || '';
-    document.getElementById('nomineeEmail').value = n.email || '';
-    document.getElementById('nomineePhone').value = n.phone || '';
-  });
-  document.getElementById('nomineeModal').classList.add('active');
-}
-
-function saveNominee() {
-  if (!currentUser) return;
-  const name = document.getElementById('nomineeName').value.trim();
-  const email = document.getElementById('nomineeEmail').value.trim();
-  const phone = document.getElementById('nomineePhone').value.trim();
-  if (!name || !email) {
-    showToast('⚠️ Nominee name and email are required', true);
-    return;
-  }
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-    showToast('⚠️ Invalid nominee email', true);
-    return;
-  }
-  db.ref('users/' + currentUser.uid + '/nominee').set({
-    name, email, phone,
-    updatedAt: new Date().toISOString()
-  }).then(() => {
-    closeModal('nomineeModal');
-    showToast('✅ Nominee saved');
-  }).catch(err => showToast('❌ ' + err.message, true));
-}
-
-// Right to Erasure — delete account
-function deleteMyAccount() {
-  if (!currentUser) return;
-  if (!confirm('⚠️ This will permanently delete your account and personal data.\n\nOrder records will be anonymized (kept for legal/tax compliance).\n\nContinue?')) return;
-
-  const uid = currentUser.uid;
-  showToast('⏳ Deleting account...');
-
-  db.ref('orders').orderByChild('userId').equalTo(uid).once('value').then(snap => {
-    const updates = {};
-    snap.forEach(orderSnap => {
-      updates['orders/' + orderSnap.key + '/userName'] = 'Deleted User';
-      updates['orders/' + orderSnap.key + '/userEmail'] = '';
-      updates['orders/' + orderSnap.key + '/userId'] = 'deleted';
-    });
-    updates['users/' + uid] = null;
-    return db.ref().update(updates);
-  }).then(() => auth.signOut())
-    .then(() => {
-      currentUser = null;
-      userProfile = null;
-      updateProfileUI();
-      closeModal('authModal');
-      showToast('✅ Account deleted. Your data has been erased.');
-    })
-    .catch(err => showToast('❌ ' + err.message, true));
-}
-
-/* ============================================================
    MODAL HELPERS
    ============================================================ */
 function closeModal(id) {
   document.getElementById(id).classList.remove('active');
-}
-function openPrivacyPolicy() {
-  document.getElementById('privacyModal').classList.add('active');
 }
 document.querySelectorAll('.modal-overlay').forEach(m => {
   m.addEventListener('click', e => {
     if (e.target === m) m.classList.remove('active');
   });
 });
-
-/* ============================================================
-   WHATSAPP
-   ============================================================ */
-function joinWhatsApp() {
-  window.open(WHATSAPP_LINK, '_blank');
-}
 
 /* ============================================================
    PRODUCTS
@@ -1138,10 +577,10 @@ function renderProducts(products) {
       ${product.description ? `<p class="desc">${escapeHtml(product.description)}</p>` : '<p class="desc"></p>'}
       <div class="price">₹${Number(product.price || 0).toLocaleString('en-IN')}</div>
       <span class="stock-status ${inStock ? 'in-stock' : 'out-of-stock'}">
-        ${inStock ? '✅ In Stock (' + product.stock + ')' : '❌ Out of Stock'}
+        ${inStock ? '✅ Available' : '❌ Not Available'}
       </span>
       <button class="add-to-cart" data-id="${escapeAttr(product.id)}" ${!inStock ? 'disabled' : ''}>
-        ${inStock ? '🛒 Add to Cart' : 'Out of Stock'}
+        ${inStock ? '➕ Add to List' : 'Unavailable'}
       </button>
     `;
 
@@ -1189,7 +628,7 @@ function toggleMenu() {
 }
 
 /* ============================================================
-   CART
+   SHOPPING LIST / CART
    ============================================================ */
 function addToCartById(id) {
   const product = allProducts.find(p => p.id === id);
@@ -1199,10 +638,10 @@ function addToCartById(id) {
 function addToCart(product) {
   const existing = cart.find(item => item.id === product.id);
   if (existing) existing.quantity += 1;
-  else cart.push({ id: product.id, name: product.name, price: Number(product.price), image: product.image || '', quantity: 1 });
+  else cart.push({ id: product.id, name: product.name, price: Number(product.price), image: product.image || '', quantity: 1, bought: false });
   localStorage.setItem('cart', JSON.stringify(cart));
   updateCartUI();
-  showToast('✅ ' + product.name + ' added to cart!');
+  showToast('✅ ' + product.name + ' added to your list!');
 }
 function updateCartUI() {
   const totalItems = cart.reduce((s, i) => s + i.quantity, 0);
@@ -1212,7 +651,7 @@ function updateCartUI() {
   const totalSection = document.getElementById('cartTotalSection');
 
   if (cart.length === 0) {
-    container.innerHTML = '<div class="empty-cart"><i class="fas fa-shopping-bag"></i><p>Your cart is empty</p></div>';
+    container.innerHTML = '<div class="empty-cart"><i class="fas fa-clipboard-list"></i><p>Your list is empty</p></div>';
     totalSection.style.display = 'none';
     return;
   }
@@ -1221,7 +660,7 @@ function updateCartUI() {
   cart.forEach((item, index) => {
     total += item.price * item.quantity;
     html += `
-      <div class="cart-item">
+      <div class="cart-item ${item.bought ? 'bought' : ''}">
         <img src="${escapeAttr(item.image || 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=100&q=80')}" alt="${escapeAttr(item.name)}" onerror="this.src='https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=100&q=80'">
         <div class="item-details">
           <h4>${escapeHtml(item.name)}</h4>
@@ -1232,6 +671,7 @@ function updateCartUI() {
             <button onclick="updateQuantity(${index}, 1)">+</button>
           </div>
         </div>
+        <button class="bought-btn" title="Mark as Bought" onclick="toggleBought(${index})"><i class="fas fa-check"></i></button>
         <span class="remove-item" onclick="removeFromCart(${index})"><i class="fas fa-trash"></i></span>
       </div>`;
   });
@@ -1245,6 +685,11 @@ function updateQuantity(index, change) {
   localStorage.setItem('cart', JSON.stringify(cart));
   updateCartUI();
 }
+function toggleBought(index) {
+  cart[index].bought = !cart[index].bought;
+  localStorage.setItem('cart', JSON.stringify(cart));
+  updateCartUI();
+}
 function removeFromCart(index) {
   cart.splice(index, 1);
   localStorage.setItem('cart', JSON.stringify(cart));
@@ -1254,55 +699,74 @@ function toggleCart() {
   document.getElementById('cartSidebar').classList.toggle('open');
   updateCartUI();
 }
-function checkout() {
-  if (!currentUser) { showToast('⚠️ Please sign in first', true); openProfile(); return; }
-  if (cart.length === 0) { showToast('⚠️ Your cart is empty', true); return; }
-  if (!consentGranted) { showToast('⚠️ Please accept data consent first', true); openConsentModal(); return; }
 
-  const order = {
-    userId: currentUser.uid,
-    userName: userProfile?.displayName || currentUser.displayName || 'User',
-    userEmail: currentUser.email || '',
-    items: cart.map(i => ({ id: i.id, name: i.name, price: i.price, qty: i.quantity })),
+function saveList() {
+  if (cart.length === 0) { showToast('⚠️ Your list is empty', true); return; }
+  ensureSyncCode();
+
+  const listText = cart.map(i => `• ${i.name} × ${i.quantity} — ₹${i.price * i.quantity}`).join('\n') +
+                   `\n\nTotal: ₹${cart.reduce((s, i) => s + i.price * i.quantity, 0)}`;
+
+  const savedList = {
+    items: cart.map(i => ({ id: i.id, name: i.name, price: i.price, quantity: i.quantity, bought: !!i.bought })),
     total: cart.reduce((s, i) => s + i.price * i.quantity, 0),
-    status: 'pending',
-    createdAt: new Date().toISOString(),
-    retentionUntil: new Date(Date.now() + RETENTION_DAYS_ORDER * 86400000).toISOString()
+    updatedAt: new Date().toISOString()
   };
 
-  db.ref('orders').push(order).then(() => {
-    cart = [];
-    localStorage.setItem('cart', JSON.stringify(cart));
-    updateCartUI();
+  db.ref('lists/' + syncCode).set(savedList).then(() => {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(listText).then(() => {
+        showToast('✅ List saved & copied! Sync Code: ' + syncCode);
+      }).catch(() => showToast('✅ List saved! Sync Code: ' + syncCode));
+    } else {
+      showToast('✅ List saved! Sync Code: ' + syncCode);
+    }
     toggleCart();
-    showToast('✅ Order placed! We will contact you on WhatsApp for delivery. 🎉');
-  }).catch(err => showToast('❌ Order failed: ' + err.message, true));
+  }).catch(err => showToast('❌ Save failed: ' + err.message, true));
 }
 
 /* ============================================================
-   ADMIN PANEL
+   ADMIN LOGIN (CODE ONLY)
    ============================================================ */
-function openAdmin() {
-  if (!currentUser || !ADMIN_EMAILS.includes(currentUser.email)) {
-    showToast('⛔ Access denied', true);
+let isAdmin = false;
+
+function openAdminLogin() {
+  if (isAdmin) {
+    openAdminPanel();
     return;
   }
+  document.getElementById('adminCodeInput').value = '';
+  document.getElementById('adminLoginModal').classList.add('active');
+}
+
+function verifyAdminCode() {
+  const entered = document.getElementById('adminCodeInput').value.trim();
+  if (entered === ADMIN_CODE) {
+    isAdmin = true;
+    sessionStorage.setItem('is_admin', '1');
+    closeModal('adminLoginModal');
+    showToast('✅ Admin access granted');
+    openAdminPanel();
+  } else {
+    showToast('❌ Wrong Admin Code', true);
+  }
+}
+
+function openAdminPanel() {
   document.getElementById('adminModal').classList.add('active');
   switchAdminTab('products');
   loadAdminProducts();
-  document.getElementById('adminConsentVersion').textContent = CONSENT_VERSION;
-  document.getElementById('adminConsentDate').textContent = CONSENT_EFFECTIVE_DATE;
 }
 
 function switchAdminTab(tab) {
-  ['products','orders','add','compliance'].forEach(t => {
+  ['products','lists','add'].forEach(t => {
     const el = document.getElementById('tab' + t.charAt(0).toUpperCase() + t.slice(1));
     if (el) el.classList.toggle('active', t === tab);
     const panel = document.getElementById('admin' + t.charAt(0).toUpperCase() + t.slice(1));
     if (panel) panel.style.display = t === tab ? 'block' : 'none';
   });
   if (tab === 'products') loadAdminProducts();
-  if (tab === 'orders') loadAdminOrders();
+  if (tab === 'lists') loadAdminLists();
   if (tab === 'add') resetProductForm();
 }
 
@@ -1312,7 +776,7 @@ function loadAdminProducts() {
   db.ref('products').once('value').then(snap => {
     const products = snap.val();
     if (!products) {
-      list.innerHTML = '<p style="color:#6c6c8a;text-align:center;padding:20px">No products yet. Click "Add Product" to create one.</p>';
+      list.innerHTML = '<p style="color:#6c6c8a;text-align:center;padding:20px">No products yet. Click "Add Product".</p>';
       return;
     }
     const arr = Object.keys(products).map(k => ({ id: k, ...products[k] }));
@@ -1395,149 +859,49 @@ function deleteProduct(id, name) {
     .catch(err => showToast('❌ ' + err.message, true));
 }
 
-function loadAdminOrders() {
-  const list = document.getElementById('adminOrderList');
-  list.innerHTML = '<p style="color:#6c6c8a;text-align:center;padding:20px">Loading...</p>';
-  db.ref('orders').once('value').then(snap => {
-    const orders = snap.val();
-    if (!orders) {
-      list.innerHTML = '<p style="color:#6c6c8a;text-align:center;padding:20px">No orders yet.</p>';
+/* ============================================================
+   ADMIN — SAVED LISTS (from Sync Codes)
+   ============================================================ */
+function loadAdminLists() {
+  const container = document.getElementById('adminListContainer');
+  container.innerHTML = '<p style="color:#6c6c8a;text-align:center;padding:20px">Loading...</p>';
+  db.ref('lists').once('value').then(snap => {
+    const lists = snap.val();
+    if (!lists) {
+      container.innerHTML = '<p style="color:#6c6c8a;text-align:center;padding:20px">No saved lists yet.</p>';
       return;
     }
-    const arr = Object.keys(orders).map(k => ({ id: k, ...orders[k] }));
-    arr.sort((a, b) => (b.createdAt || '').localeCompare(a.createdAt || ''));
-    list.innerHTML = arr.map(o => `
+    const arr = Object.keys(lists).map(k => ({ code: k, ...lists[k] }));
+    arr.sort((a, b) => (b.updatedAt || '').localeCompare(a.updatedAt || ''));
+    container.innerHTML = arr.map(l => `
       <div class="order-item">
         <div class="order-head">
-          <span class="oid">#${o.id.slice(-6)}</span>
-          <span class="status ${o.status || 'pending'}">${(o.status || 'pending').toUpperCase()}</span>
+          <span class="oid">${escapeHtml(l.code)}</span>
+          <span style="color:#8a8aa8;font-size:.7rem">${new Date(l.updatedAt).toLocaleString('en-IN')}</span>
         </div>
         <div class="order-body">
-          <div><strong>${escapeHtml(o.userName || 'Unknown')}</strong> • ${escapeHtml(o.userEmail || '')}</div>
-          <div>📅 ${new Date(o.createdAt).toLocaleString('en-IN')}</div>
-          <div class="items">${(o.items || []).map(i => `${escapeHtml(i.name)} × ${i.qty} — ₹${i.price * i.qty}`).join('<br>')}</div>
-          <div><strong>Total: ₹${o.total}</strong></div>
-          <select onchange="updateOrderStatus('${escapeAttr(o.id)}', this.value)">
-            <option value="pending" ${o.status === 'pending' ? 'selected' : ''}>Pending</option>
-            <option value="confirmed" ${o.status === 'confirmed' ? 'selected' : ''}>Confirmed</option>
-            <option value="delivered" ${o.status === 'delivered' ? 'selected' : ''}>Delivered</option>
-            <option value="cancelled" ${o.status === 'cancelled' ? 'selected' : ''}>Cancelled</option>
-          </select>
+          <div class="items">${(l.items || []).map(i => `${escapeHtml(i.name)} × ${i.quantity || i.qty || 1} — ₹${i.price * (i.quantity || i.qty || 1)}`).join('<br>')}</div>
+          <div><strong>Total: ₹${l.total}</strong></div>
         </div>
       </div>
     `).join('');
   });
 }
 
-function updateOrderStatus(orderId, status) {
-  db.ref('orders/' + orderId + '/status').set(status)
-    .then(() => showToast('✅ Order status updated'))
-    .catch(err => showToast('❌ ' + err.message, true));
-}
-
-/* ============================================================
-   COMPLIANCE ACTIONS (2027)
-   ============================================================ */
-
-// Breach notification log — Rule 7 (72 hours)
-function logBreachIncident() {
-  if (!currentUser || !ADMIN_EMAILS.includes(currentUser.email)) return;
-  const desc = prompt('Describe the breach incident (what data, how many users, when detected):');
-  if (!desc) return;
-  const affected = prompt('Number of affected users (approx):') || '0';
-  db.ref('breach_log').push({
-    reportedBy: currentUser.email,
-    description: desc,
-    affectedUsers: parseInt(affected, 10) || 0,
-    detectedAt: new Date().toISOString(),
-    notifyDeadline: new Date(Date.now() + 72 * 3600000).toISOString(),
-    status: 'logged'
-  }).then(() => showToast('⚠️ Breach logged. Notify Board + users within 72 hours (Rule 7).'))
-    .catch(err => showToast('❌ ' + err.message, true));
-}
-
-// Export consent log — audit
-function exportConsentLog() {
-  if (!currentUser || !ADMIN_EMAILS.includes(currentUser.email)) return;
-  db.ref('consent_log').once('value').then(snap => {
-    const log = snap.val() || {};
-    const rows = [['timestamp','userId','email','action','version','language']];
-    Object.values(log).forEach(e => {
-      rows.push([e.timestamp, e.userId, e.email, e.action, e.version, e.language || '']);
-    });
-    const csv = rows.map(r => r.map(c => `"${String(c).replace(/"/g,'""')}"`).join(',')).join('\n');
-    const blob = new Blob([csv], { type: 'text/csv' });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = 'consent-log-' + new Date().toISOString().slice(0,10) + '.csv';
-    document.body.appendChild(a);
-    a.click();
-    document.body.removeChild(a);
-    URL.revokeObjectURL(url);
-    showToast('✅ Consent log exported');
-  });
-}
-
-// Retention cleanup — Rule 8
-function runRetentionCleanup() {
-  if (!currentUser || !ADMIN_EMAILS.includes(currentUser.email)) return;
-  if (!confirm('Run retention cleanup? Orders older than 1 year will be anonymized.')) return;
-  const cutoff = new Date(Date.now() - RETENTION_DAYS_ORDER * 86400000).toISOString();
-  db.ref('orders').once('value').then(snap => {
-    const updates = {};
-    let count = 0;
-    snap.forEach(o => {
-      const val = o.val();
-      if (val.createdAt && val.createdAt < cutoff && val.userId !== 'deleted') {
-        updates['orders/' + o.key + '/userName'] = 'Anonymized';
-        updates['orders/' + o.key + '/userEmail'] = '';
-        updates['orders/' + o.key + '/userId'] = 'deleted';
-        count++;
-      }
-    });
-    if (count === 0) { showToast('✅ No records need cleanup'); return; }
-    return db.ref().update(updates).then(() => showToast('✅ Anonymized ' + count + ' old orders'));
-  }).catch(err => showToast('❌ ' + err.message, true));
-}
-
-/* ============================================================
-   AUTH STATE LISTENER
-   ============================================================ */
-auth.onAuthStateChanged(user => {
-  if (user) {
-    currentUser = user;
-    ensureUserProfile(user).then(() => updateProfileUI());
-    loadProducts();
-    if (consentGranted) recordConsentInDB(user);
-  } else {
-    currentUser = null;
-    userProfile = null;
-    updateProfileUI();
-  }
-});
-
 /* ============================================================
    INIT
    ============================================================ */
 function init() {
+  ensureSyncCode();
   updateCartUI();
   loadProducts();
-  updateProfileUI();
-  setConsentLang('en');
+  if (sessionStorage.getItem('is_admin') === '1') isAdmin = true;
+
   window.addEventListener('scroll', () => {
     document.getElementById('backToTop').classList.toggle('show', window.scrollY > 500);
   });
 }
 window.onload = init;
-
-// Expose globals
-window.openEditProfile = openEditProfile;
-window.openNomineeModal = openNomineeModal;
-window.withdrawConsent = withdrawConsent;
-window.downloadConsentReceipt = downloadConsentReceipt;
-window.downloadMyData = downloadMyData;
-window.deleteMyAccount = deleteMyAccount;
 </script>
 </body>
 </html>
