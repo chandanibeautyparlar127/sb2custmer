@@ -430,7 +430,7 @@ const firebaseConfig = {
   measurementId: "G-W49E5GTLMJ"
 };
 
-// 🔑 ADMIN PASSWORD — अभी के लिए suraj@123, बाद में बदल सकते हैं
+// 🔑 ADMIN PASSWORD (अभी के लिए suraj@123)
 const ADMIN_PASSWORD = "suraj@123";
 
 firebase.initializeApp(firebaseConfig);
@@ -455,14 +455,13 @@ let cropBaseScale = 1;
 const CROP_SIZE = 300;
 
 /* ============================================================
-   SYNC CODE — 6 DIGIT NUMBERS
+   SYNC CODE (6 DIGITS)
    ============================================================ */
 function generateSyncCode() {
-  // 6-digit random number (100000–999999)
   return String(Math.floor(100000 + Math.random() * 900000));
 }
 function ensureSyncCode() {
-  if (!syncCode || syncCode.length !== 6 || !/^\d+$/.test(syncCode)) {
+  if (!syncCode || !/^\d{6}$/.test(syncCode)) {
     syncCode = generateSyncCode();
     localStorage.setItem('sync_code', syncCode);
   }
@@ -493,6 +492,9 @@ function openEnterCodeModal() {
   document.getElementById('enterCodeModal').classList.add('active');
 }
 
+/* ============================================================
+   FIXED: LOAD LIST BY CODE (Array/Object safe + Logging)
+   ============================================================ */
 function loadListByCode() {
   const input = document.getElementById('enterCodeInput').value.trim();
   if (!input) return showToast('⚠️ Please enter a Sync Code', true);
@@ -501,11 +503,34 @@ function loadListByCode() {
   showToast('⏳ Loading your list...');
   db.ref('lists/' + input).once('value').then(snap => {
     const data = snap.val();
-    if (!data || !data.items || data.items.length === 0) {
-      showToast('❌ No list found for this code', true);
+    console.log('Loaded data for code:', input, data);
+
+    if (!data) {
+      showToast('❌ No list found for code ' + input, true);
       return;
     }
-    cart = data.items.map(i => ({ ...i, bought: !!i.bought }));
+
+    // Handle both Array and Object formats from Firebase
+    let items = [];
+    if (Array.isArray(data.items)) {
+      items = data.items;
+    } else if (data.items && typeof data.items === 'object') {
+      items = Object.values(data.items);
+    }
+
+    if (items.length === 0) {
+      showToast('❌ This list is empty', true);
+      return;
+    }
+
+    cart = items.map(i => ({
+      id: i.id,
+      name: i.name,
+      price: Number(i.price),
+      image: i.image || '',
+      quantity: i.quantity || i.qty || 1,
+      bought: !!i.bought
+    }));
     localStorage.setItem('cart', JSON.stringify(cart));
     syncCode = input;
     localStorage.setItem('sync_code', syncCode);
@@ -514,7 +539,10 @@ function loadListByCode() {
     closeModal('enterCodeModal');
     toggleCart();
     showToast('✅ List loaded from ' + input);
-  }).catch(err => showToast('❌ Load failed: ' + err.message, true));
+  }).catch(err => {
+    console.error('Load error:', err);
+    showToast('❌ Load failed: ' + err.message, true);
+  });
 }
 
 /* ============================================================
@@ -749,7 +777,7 @@ function saveList() {
 }
 
 /* ============================================================
-   ADMIN LOGIN (Password)
+   ADMIN LOGIN
    ============================================================ */
 function openAdminLogin() {
   if (isAdmin) {
@@ -890,23 +918,27 @@ function loadAdminLists() {
     }
     const arr = Object.keys(lists).map(k => ({ code: k, ...lists[k] }));
     arr.sort((a, b) => (b.updatedAt || '').localeCompare(a.updatedAt || ''));
-    container.innerHTML = arr.map(l => `
+    container.innerHTML = arr.map(l => {
+      let items = [];
+      if (Array.isArray(l.items)) items = l.items;
+      else if (l.items && typeof l.items === 'object') items = Object.values(l.items);
+      return `
       <div class="order-item">
         <div class="order-head">
           <span class="oid">${escapeHtml(l.code)}</span>
           <span style="color:#8a8aa8;font-size:.7rem">${new Date(l.updatedAt).toLocaleString('en-IN')}</span>
         </div>
         <div class="order-body">
-          <div class="items">${(l.items || []).map(i => `${escapeHtml(i.name)} × ${i.quantity || 1} — ₹${i.price * (i.quantity || 1)}`).join('<br>')}</div>
+          <div class="items">${items.map(i => `${escapeHtml(i.name)} × ${i.quantity || 1} — ₹${i.price * (i.quantity || 1)}`).join('<br>')}</div>
           <div><strong>Total: ₹${l.total}</strong></div>
         </div>
-      </div>
-    `).join('');
+      </div>`;
+    }).join('');
   });
 }
 
 /* ============================================================
-   IMAGE UPLOAD + CROPPER (Base64 → Database, NO Storage)
+   IMAGE UPLOAD + CROPPER (Base64 → Database)
    ============================================================ */
 function triggerUpload() {
   document.getElementById('prodImageInput').click();
@@ -1012,7 +1044,6 @@ function applyCrop() {
   const srcY = -cropY / scale;
   const srcSize = CROP_SIZE / scale;
 
-  // 400x400px canvas (compressed → ~40-80KB)
   const canvas = document.createElement('canvas');
   canvas.width = 400;
   canvas.height = 400;
@@ -1021,7 +1052,6 @@ function applyCrop() {
   ctx.fillRect(0, 0, 400, 400);
   ctx.drawImage(cropImg, srcX, srcY, srcSize, srcSize, 0, 0, 400, 400);
 
-  // Compress heavily (JPEG 0.75)
   const base64 = canvas.toDataURL('image/jpeg', 0.75);
 
   document.getElementById('prodImageUrl').value = base64;
