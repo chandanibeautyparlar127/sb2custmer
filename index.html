@@ -8,6 +8,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
 <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-database-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-storage-compat.js"></script>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif}
 body{min-height:100vh;background:#1a1a2e;color:#fff;overflow-x:hidden}
@@ -159,6 +160,22 @@ a{color:#00d4ff}
 .order-item .order-body{font-size:.8rem;color:#c8c8e0;line-height:1.5}
 .order-item .order-body .items{margin:6px 0;padding:6px;background:rgba(0,0,0,.2);border-radius:6px;font-size:.75rem}
 
+/* IMAGE UPLOAD & CROPPER */
+.upload-area{border:2px dashed #00d4ff;border-radius:12px;padding:20px;text-align:center;cursor:pointer;transition:.3s;background:rgba(0,212,255,.05)}
+.upload-area:hover{background:rgba(0,212,255,.1)}
+.upload-area input{display:none}
+.upload-area i{font-size:2rem;color:#00d4ff;margin-bottom:8px}
+.upload-area p{font-size:.85rem;color:#c8c8e0}
+.preview-img{width:100%;height:180px;object-fit:cover;border-radius:12px;margin-bottom:10px;background:#0f0f1e;display:none}
+.cropper-modal .modal-box{width:500px;text-align:center}
+.crop-container{position:relative;width:300px;height:300px;margin:15px auto;border-radius:50%;overflow:hidden;border:3px solid #00d4ff;background:#0f0f1e;cursor:grab}
+.crop-container:active{cursor:grabbing}
+.crop-container img{position:absolute;top:0;left:0;user-select:none;pointer-events:none;max-width:none}
+.crop-controls{margin:15px 0}
+.crop-controls label{display:block;font-size:.82rem;color:#8a8aa8;margin-bottom:5px}
+.crop-controls input[type=range]{width:100%;accent-color:#00d4ff}
+.crop-hint{font-size:.75rem;color:#8a8aa8;margin-bottom:10px}
+
 /* TOAST */
 .toast{position:fixed;bottom:30px;right:30px;padding:15px 25px;background:rgba(26,26,46,.95);border:2px solid #00d4ff;border-radius:10px;color:#fff;z-index:9999;display:none;animation:slideUp .5s ease;backdrop-filter:blur(10px);max-width:90%;font-size:.88rem}
 .toast.show{display:block}
@@ -181,6 +198,7 @@ a{color:#00d4ff}
   .search-filter-section{padding:15px}
   .filter-buttons{justify-content:center}
   .modal-box{padding:22px 18px}
+  .crop-container{width:250px;height:250px}
 }
 </style>
 </head>
@@ -189,7 +207,7 @@ a{color:#00d4ff}
 <div id="toast" class="toast"></div>
 
 <!-- ============================================================
-     SYNC CODE MODAL (User's secret code)
+     SYNC CODE MODAL
      ============================================================ -->
 <div id="syncModal" class="modal-overlay">
   <div class="modal-box">
@@ -221,7 +239,7 @@ a{color:#00d4ff}
 </div>
 
 <!-- ============================================================
-     ADMIN LOGIN (Code only — no Google)
+     ADMIN LOGIN
      ============================================================ -->
 <div id="adminLoginModal" class="modal-overlay">
   <div class="modal-box">
@@ -285,10 +303,19 @@ a{color:#00d4ff}
           <option value="home">home</option>
         </select>
       </div>
+
+      <!-- IMAGE UPLOAD (with cropper) -->
       <div class="form-group">
-        <label>Image URL</label>
-        <input type="url" id="prodImage" placeholder="https://...">
+        <label>Product Image *</label>
+        <img id="prodImagePreview" class="preview-img" alt="preview">
+        <input type="hidden" id="prodImageUrl">
+        <div class="upload-area" onclick="triggerUpload()">
+          <i class="fas fa-cloud-upload-alt"></i>
+          <p>📷 Click to upload from gallery (Photo will be cropped to 1:1)</p>
+          <input type="file" id="prodImageInput" accept="image/*" onchange="handleImageSelect(event)">
+        </div>
       </div>
+
       <div class="form-group">
         <label>Description (optional)</label>
         <textarea id="prodDesc" placeholder="Short description..." maxlength="200"></textarea>
@@ -300,6 +327,26 @@ a{color:#00d4ff}
       <button class="checkout-btn" onclick="saveProduct()">💾 Save Product</button>
       <button class="btn" style="width:100%;margin-top:8px;padding:10px;border:1px solid #6c6c8a;border-radius:30px;background:transparent;color:#6c6c8a;cursor:pointer" onclick="switchAdminTab('products')">Cancel</button>
     </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     CROPPER MODAL
+     ============================================================ -->
+<div id="cropperModal" class="modal-overlay cropper-modal">
+  <div class="modal-box">
+    <h2 style="justify-content:center"><i class="fas fa-crop"></i> Crop Image</h2>
+    <p class="sub-text" style="text-align:center">फोटो को प्रोफाइल की तरह 1:1 में सेट करें। Drag करके पोजीशन बदलें, स्लाइडर से Zoom करें।</p>
+    <div class="crop-container" id="cropContainer">
+      <img id="cropImage" alt="crop">
+    </div>
+    <div class="crop-controls">
+      <label>Zoom</label>
+      <input type="range" id="cropZoom" min="0.5" max="3" step="0.01" value="1">
+    </div>
+    <div class="crop-hint">👆 Drag to move • Slider to zoom</div>
+    <button class="checkout-btn" onclick="applyCrop()">✅ Apply Crop & Upload</button>
+    <button class="btn" style="width:100%;margin-top:8px;padding:10px;border:1px solid #6c6c8a;border-radius:30px;background:transparent;color:#6c6c8a;cursor:pointer" onclick="cancelCrop()">Cancel</button>
   </div>
 </div>
 
@@ -364,9 +411,6 @@ a{color:#00d4ff}
   </div>
 </div>
 
-<!-- ============================================================
-     LIST SIDEBAR
-     ============================================================ -->
 <div id="cartSidebar" class="cart-sidebar">
   <div class="cart-header">
     <h2><i class="fas fa-list"></i> My Shopping List</h2>
@@ -404,20 +448,32 @@ const firebaseConfig = {
   measurementId: "G-W49E5GTLMJ"
 };
 
-// यहाँ अपना गुप्त Admin Code बदलें
-const ADMIN_CODE = "suraj123";
+const ADMIN_CODE = "SURAJ-ADMIN-2026";
 
 firebase.initializeApp(firebaseConfig);
 const db = firebase.database();
+const storage = firebase.storage();
 
 let cart = JSON.parse(localStorage.getItem('cart') || '[]');
 let allProducts = [];
 let currentCategory = 'all';
 let searchQuery = '';
 let syncCode = localStorage.getItem('sync_code') || '';
+let isAdmin = false;
 
 /* ============================================================
-   SYNC CODE GENERATION
+   CROP STATE
+   ============================================================ */
+let cropImg = null;
+let cropScale = 1;
+let cropX = 0, cropY = 0;
+let cropDragging = false;
+let cropStartX = 0, cropStartY = 0;
+let cropBaseScale = 1;
+const CROP_SIZE = 300; // px (matches .crop-container)
+
+/* ============================================================
+   SYNC CODE
    ============================================================ */
 function generateSyncCode() {
   const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
@@ -425,7 +481,6 @@ function generateSyncCode() {
   for (let i = 0; i < 6; i++) code += chars[Math.floor(Math.random() * chars.length)];
   return code;
 }
-
 function ensureSyncCode() {
   if (!syncCode) {
     syncCode = generateSyncCode();
@@ -434,20 +489,17 @@ function ensureSyncCode() {
   updateSyncCodeUI();
   return syncCode;
 }
-
 function updateSyncCodeUI() {
   const el = document.getElementById('mySyncCodeDisplay');
   if (el) el.textContent = syncCode || '------';
   const hero = document.getElementById('heroSyncCode');
   if (hero) hero.textContent = 'SYNC: ' + (syncCode || '------');
 }
-
 function openSyncCodeModal() {
   ensureSyncCode();
   document.getElementById('mySyncCodeDisplay').textContent = syncCode;
   document.getElementById('syncModal').classList.add('active');
 }
-
 function copySyncCode() {
   if (!syncCode) return;
   if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -456,15 +508,11 @@ function copySyncCode() {
     showToast('⚠️ Copy failed — manually note it down', true);
   }
 }
-
 function openEnterCodeModal() {
   document.getElementById('enterCodeInput').value = '';
   document.getElementById('enterCodeModal').classList.add('active');
 }
 
-/* ============================================================
-   LOAD LIST FROM SYNC CODE (Firebase)
-   ============================================================ */
 function loadListByCode() {
   const input = document.getElementById('enterCodeInput').value.trim().toUpperCase();
   if (!input) return showToast('⚠️ Please enter a Sync Code', true);
@@ -477,10 +525,8 @@ function loadListByCode() {
       showToast('❌ No list found for this code', true);
       return;
     }
-    // Load items into local cart
     cart = data.items.map(i => ({ ...i, bought: !!i.bought }));
     localStorage.setItem('cart', JSON.stringify(cart));
-    // Set this device's sync code to the loaded one
     syncCode = input;
     localStorage.setItem('sync_code', syncCode);
     updateSyncCodeUI();
@@ -592,9 +638,6 @@ function renderProducts(products) {
   });
 }
 
-/* ============================================================
-   ESCAPE HELPERS
-   ============================================================ */
 function escapeHtml(s) {
   return String(s ?? '').replace(/[&<>"']/g, c => ({
     '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
@@ -628,7 +671,7 @@ function toggleMenu() {
 }
 
 /* ============================================================
-   SHOPPING LIST / CART
+   SHOPPING LIST
    ============================================================ */
 function addToCartById(id) {
   const product = allProducts.find(p => p.id === id);
@@ -726,10 +769,8 @@ function saveList() {
 }
 
 /* ============================================================
-   ADMIN LOGIN (CODE ONLY)
+   ADMIN LOGIN
    ============================================================ */
-let isAdmin = false;
-
 function openAdminLogin() {
   if (isAdmin) {
     openAdminPanel();
@@ -738,7 +779,6 @@ function openAdminLogin() {
   document.getElementById('adminCodeInput').value = '';
   document.getElementById('adminLoginModal').classList.add('active');
 }
-
 function verifyAdminCode() {
   const entered = document.getElementById('adminCodeInput').value.trim();
   if (entered === ADMIN_CODE) {
@@ -751,13 +791,11 @@ function verifyAdminCode() {
     showToast('❌ Wrong Admin Code', true);
   }
 }
-
 function openAdminPanel() {
   document.getElementById('adminModal').classList.add('active');
   switchAdminTab('products');
   loadAdminProducts();
 }
-
 function switchAdminTab(tab) {
   ['products','lists','add'].forEach(t => {
     const el = document.getElementById('tab' + t.charAt(0).toUpperCase() + t.slice(1));
@@ -769,7 +807,6 @@ function switchAdminTab(tab) {
   if (tab === 'lists') loadAdminLists();
   if (tab === 'add') resetProductForm();
 }
-
 function loadAdminProducts() {
   const list = document.getElementById('adminProductList');
   list.innerHTML = '<p style="color:#6c6c8a;text-align:center;padding:20px">Loading...</p>';
@@ -796,18 +833,18 @@ function loadAdminProducts() {
     `).join('');
   });
 }
-
 function resetProductForm() {
   document.getElementById('editProductId').value = '';
   document.getElementById('prodName').value = '';
   document.getElementById('prodPrice').value = '';
   document.getElementById('prodStock').value = '1';
   document.getElementById('prodCategory').value = 'skin care';
-  document.getElementById('prodImage').value = '';
+  document.getElementById('prodImageUrl').value = '';
+  document.getElementById('prodImagePreview').src = '';
+  document.getElementById('prodImagePreview').style.display = 'none';
   document.getElementById('prodDesc').value = '';
   document.getElementById('prodIsNew').checked = false;
 }
-
 function editProduct(id) {
   db.ref('products/' + id).once('value').then(snap => {
     const p = snap.val();
@@ -817,28 +854,33 @@ function editProduct(id) {
     document.getElementById('prodPrice').value = p.price || '';
     document.getElementById('prodStock').value = p.stock ?? 1;
     document.getElementById('prodCategory').value = p.category || 'skin care';
-    document.getElementById('prodImage').value = p.image || '';
+    if (p.image) {
+      document.getElementById('prodImageUrl').value = p.image;
+      const prev = document.getElementById('prodImagePreview');
+      prev.src = p.image;
+      prev.style.display = 'block';
+    }
     document.getElementById('prodDesc').value = p.description || '';
     document.getElementById('prodIsNew').checked = !!p.isNew;
     switchAdminTab('add');
   });
 }
-
 function saveProduct() {
   const id = document.getElementById('editProductId').value;
   const name = document.getElementById('prodName').value.trim();
   const price = parseFloat(document.getElementById('prodPrice').value);
   const stock = parseInt(document.getElementById('prodStock').value, 10);
   const category = document.getElementById('prodCategory').value;
-  const image = document.getElementById('prodImage').value.trim();
+  const image = document.getElementById('prodImageUrl').value.trim();
   const description = document.getElementById('prodDesc').value.trim();
   const isNew = document.getElementById('prodIsNew').checked;
 
   if (!name) return showToast('⚠️ Product name required', true);
   if (isNaN(price) || price < 0) return showToast('⚠️ Valid price required', true);
   if (isNaN(stock) || stock < 0) return showToast('⚠️ Valid stock required', true);
+  if (!image) return showToast('⚠️ Please upload an image', true);
 
-  const data = { name, price, stock, category, image: image || '', description: description || '', isNew: !!isNew, updatedAt: new Date().toISOString() };
+  const data = { name, price, stock, category, image, description: description || '', isNew: !!isNew, updatedAt: new Date().toISOString() };
 
   const promise = id
     ? db.ref('products/' + id).update(data)
@@ -851,17 +893,12 @@ function saveProduct() {
     loadAdminProducts();
   }).catch(err => showToast('❌ ' + err.message, true));
 }
-
 function deleteProduct(id, name) {
   if (!confirm('Delete "' + name + '"?')) return;
   db.ref('products/' + id).remove()
     .then(() => { showToast('🗑️ Deleted'); loadAdminProducts(); })
     .catch(err => showToast('❌ ' + err.message, true));
 }
-
-/* ============================================================
-   ADMIN — SAVED LISTS (from Sync Codes)
-   ============================================================ */
 function loadAdminLists() {
   const container = document.getElementById('adminListContainer');
   container.innerHTML = '<p style="color:#6c6c8a;text-align:center;padding:20px">Loading...</p>';
@@ -880,12 +917,171 @@ function loadAdminLists() {
           <span style="color:#8a8aa8;font-size:.7rem">${new Date(l.updatedAt).toLocaleString('en-IN')}</span>
         </div>
         <div class="order-body">
-          <div class="items">${(l.items || []).map(i => `${escapeHtml(i.name)} × ${i.quantity || i.qty || 1} — ₹${i.price * (i.quantity || i.qty || 1)}`).join('<br>')}</div>
+          <div class="items">${(l.items || []).map(i => `${escapeHtml(i.name)} × ${i.quantity || 1} — ₹${i.price * (i.quantity || 1)}`).join('<br>')}</div>
           <div><strong>Total: ₹${l.total}</strong></div>
         </div>
       </div>
     `).join('');
   });
+}
+
+/* ============================================================
+   IMAGE UPLOAD + CROPPER
+   ============================================================ */
+function triggerUpload() {
+  document.getElementById('prodImageInput').click();
+}
+
+function handleImageSelect(event) {
+  const file = event.target.files[0];
+  if (!file) return;
+  if (!file.type.startsWith('image/')) {
+    showToast('⚠️ Please select an image file', true);
+    return;
+  }
+
+  const reader = new FileReader();
+  reader.onload = (e) => {
+    const img = new Image();
+    img.onload = () => {
+      openCropper(img, e.target.result);
+    };
+    img.src = e.target.result;
+  };
+  reader.readAsDataURL(file);
+}
+
+function openCropper(img, dataUrl) {
+  cropImg = img;
+  cropScale = 1;
+  cropX = 0;
+  cropY = 0;
+
+  const cropImgEl = document.getElementById('cropImage');
+  cropImgEl.src = dataUrl;
+
+  // Wait for DOM to settle then fit image
+  setTimeout(() => {
+    const minSide = Math.min(img.width, img.height);
+    cropBaseScale = CROP_SIZE / minSide;
+    cropScale = 1;
+    document.getElementById('cropZoom').value = 1;
+    updateCropTransform();
+  }, 50);
+
+  document.getElementById('cropperModal').classList.add('active');
+
+  // Attach drag listeners
+  const container = document.getElementById('cropContainer');
+  container.onmousedown = startCropDrag;
+  container.ontouchstart = startCropDrag;
+  document.getElementById('cropZoom').oninput = (e) => {
+    cropScale = parseFloat(e.target.value);
+    updateCropTransform();
+  };
+}
+
+function updateCropTransform() {
+  const el = document.getElementById('cropImage');
+  if (!el || !cropImg) return;
+  const scale = cropBaseScale * cropScale;
+  el.style.width = (cropImg.width * scale) + 'px';
+  el.style.height = (cropImg.height * scale) + 'px';
+  el.style.transform = `translate(${cropX}px, ${cropY}px)`;
+}
+
+function startCropDrag(e) {
+  e.preventDefault();
+  cropDragging = true;
+  const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+  const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+  cropStartX = clientX - cropX;
+  cropStartY = clientY - cropY;
+
+  document.addEventListener('mousemove', onCropDrag);
+  document.addEventListener('mouseup', stopCropDrag);
+  document.addEventListener('touchmove', onCropDrag, { passive: false });
+  document.addEventListener('touchend', stopCropDrag);
+}
+
+function onCropDrag(e) {
+  if (!cropDragging) return;
+  e.preventDefault();
+  const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+  const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+  cropX = clientX - cropStartX;
+  cropY = clientY - cropStartY;
+  updateCropTransform();
+}
+
+function stopCropDrag() {
+  cropDragging = false;
+  document.removeEventListener('mousemove', onCropDrag);
+  document.removeEventListener('mouseup', stopCropDrag);
+  document.removeEventListener('touchmove', onCropDrag);
+  document.removeEventListener('touchend', stopCropDrag);
+}
+
+function cancelCrop() {
+  closeModal('cropperModal');
+  cropImg = null;
+  document.getElementById('prodImageInput').value = '';
+}
+
+function applyCrop() {
+  if (!cropImg) return;
+
+  // Calculate crop area in source image coordinates
+  const scale = cropBaseScale * cropScale; // displayed px per source px
+  const dispW = cropImg.width * scale;
+  const dispH = cropImg.height * scale;
+
+  // Source coords of top-left of crop window
+  const srcX = -cropX / scale;
+  const srcY = -cropY / scale;
+  const srcSize = CROP_SIZE / scale;
+
+  // Draw to canvas at 800x800 (final size)
+  const canvas = document.createElement('canvas');
+  canvas.width = 800;
+  canvas.height = 800;
+  const ctx = canvas.getContext('2d');
+  ctx.fillStyle = '#0f0f1e';
+  ctx.fillRect(0, 0, 800, 800);
+  ctx.drawImage(cropImg, srcX, srcY, srcSize, srcSize, 0, 0, 800, 800);
+
+  // Compress to JPEG (quality 0.85) → base64
+  const base64 = canvas.toDataURL('image/jpeg', 0.85);
+
+  showToast('⏳ Uploading image...');
+
+  // Convert base64 → Blob
+  const blob = dataURLtoBlob(base64);
+  const filename = 'products/' + Date.now() + '_' + Math.random().toString(36).slice(2, 8) + '.jpg';
+  const ref = storage.ref(filename);
+  ref.put(blob).then(() => ref.getDownloadURL()).then(url => {
+    document.getElementById('prodImageUrl').value = url;
+    const prev = document.getElementById('prodImagePreview');
+    prev.src = url;
+    prev.style.display = 'block';
+    closeModal('cropperModal');
+    document.getElementById('prodImageInput').value = '';
+    showToast('✅ Image uploaded!');
+  }).catch(err => {
+    showToast('❌ Upload failed: ' + err.message, true);
+  });
+}
+
+function dataURLtoBlob(dataUrl) {
+  const arr = dataUrl.split(',');
+  const mime = arr[0].match(/:(.*?);/)[1];
+  const bstr = atob(arr[1]);
+  let n = bstr.length;
+  const u8arr = new Uint8Array(n);
+  while (n--) {
+    u8arr[n] = bstr.charCodeAt(n);
+  }
+  return new Blob([u8arr], { type: mime });
 }
 
 /* ============================================================
