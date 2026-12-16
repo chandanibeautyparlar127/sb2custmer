@@ -8,7 +8,6 @@
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
 <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-database-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-storage-compat.js"></script>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif}
 body{min-height:100vh;background:#1a1a2e;color:#fff;overflow-x:hidden}
@@ -38,8 +37,6 @@ a{color:#00d4ff}
 .nav-links a:hover{color:#00d4ff}
 .nav-links .cart-link{position:relative}
 .nav-links .cart-link .cart-count{position:absolute;top:-8px;right:-12px;background:#ff4444;color:#fff;border-radius:50%;padding:2px 8px;font-size:.7rem;font-weight:600}
-.nav-links .premium-btn{border:2px solid #00d4ff;padding:6px 15px;border-radius:40px;background:transparent;transition:.3s;cursor:pointer}
-.nav-links .premium-btn:hover{background:#00d4ff;color:#1a1a2e;box-shadow:0 0 20px #00d4ff}
 .nav-links .admin-btn{border:2px solid #ffaa00;padding:6px 15px;border-radius:40px;background:transparent;transition:.3s;cursor:pointer;color:#ffaa00}
 .nav-links .admin-btn:hover{background:#ffaa00;color:#1a1a2e;box-shadow:0 0 20px #ffaa00}
 .menu-toggle{display:none;font-size:1.5rem;color:#00d4ff;cursor:pointer}
@@ -206,57 +203,49 @@ a{color:#00d4ff}
 
 <div id="toast" class="toast"></div>
 
-<!-- ============================================================
-     SYNC CODE MODAL
-     ============================================================ -->
+<!-- SYNC CODE MODAL -->
 <div id="syncModal" class="modal-overlay">
   <div class="modal-box">
     <h2 style="justify-content:center"><i class="fas fa-sync-alt"></i> Your Sync Code</h2>
     <p class="sub-text" style="text-align:center">यह आपका गुप्त कोड है — इसे संभाल कर रखें। दूसरे फोन/कंप्यूटर पर अपनी लिस्ट देखने के लिए यही कोड डालें।</p>
     <div class="code-box">
       <div class="code" id="mySyncCodeDisplay">------</div>
-      <div class="hint">📝 इसे screenshot या notes में save कर लें।<br>कोई नाम, ईमेल या फोन नहीं मांगा जाता — सिर्फ़ यह कोड।</div>
+      <div class="hint">📝 इसे screenshot या notes में save कर लें।<br>कोई नाम, ईमेल या फोन नहीं मांगा जाता — सिर्फ़ यह डिजिट कोड।</div>
     </div>
     <button class="checkout-btn" onclick="copySyncCode()">📋 Copy Code</button>
     <button class="btn" style="width:100%;margin-top:8px;padding:10px;border:1px solid #6c6c8a;border-radius:30px;background:transparent;color:#6c6c8a;cursor:pointer" onclick="closeModal('syncModal')">Close</button>
   </div>
 </div>
 
-<!-- ============================================================
-     ENTER SYNC CODE MODAL
-     ============================================================ -->
+<!-- ENTER SYNC CODE MODAL -->
 <div id="enterCodeModal" class="modal-overlay">
   <div class="modal-box">
     <h2 style="justify-content:center"><i class="fas fa-key"></i> Enter Sync Code</h2>
-    <p class="sub-text" style="text-align:center">दूसरे फोन/कंप्यूटर पर बनी लिस्ट यहाँ लाने के लिए अपना Sync Code डालें।</p>
+    <p class="sub-text" style="text-align:center">दूसरे फोन/कंप्यूटर पर बनी लिस्ट यहाँ लाने के लिए अपना डिजिट Sync Code डालें।</p>
     <div class="form-group">
-      <label>Sync Code</label>
-      <input type="text" id="enterCodeInput" placeholder="SHOP-XXXXXX" style="text-transform:uppercase;font-family:monospace;font-size:1.1rem;letter-spacing:1px;text-align:center" maxlength="20">
+      <label>6-Digit Sync Code</label>
+      <input type="text" id="enterCodeInput" placeholder="123456" inputmode="numeric" pattern="[0-9]*" style="font-family:monospace;font-size:1.3rem;letter-spacing:4px;text-align:center" maxlength="6">
     </div>
     <button class="checkout-btn" onclick="loadListByCode()">📥 Load My List</button>
     <button class="btn" style="width:100%;margin-top:8px;padding:10px;border:1px solid #6c6c8a;border-radius:30px;background:transparent;color:#6c6c8a;cursor:pointer" onclick="closeModal('enterCodeModal')">Cancel</button>
   </div>
 </div>
 
-<!-- ============================================================
-     ADMIN LOGIN
-     ============================================================ -->
+<!-- ADMIN LOGIN -->
 <div id="adminLoginModal" class="modal-overlay">
   <div class="modal-box">
     <h2 style="justify-content:center"><i class="fas fa-lock"></i> Admin Login</h2>
-    <p class="sub-text" style="text-align:center">Enter the secret Admin Code to open the panel.</p>
+    <p class="sub-text" style="text-align:center">Enter the secret Admin Password to open the panel.</p>
     <div class="form-group">
-      <label>Admin Code</label>
-      <input type="password" id="adminCodeInput" placeholder="Enter admin code" style="font-family:monospace;letter-spacing:1px" maxlength="40">
+      <label>Admin Password</label>
+      <input type="password" id="adminCodeInput" placeholder="Enter admin password" style="font-family:monospace;letter-spacing:1px" maxlength="40">
     </div>
     <button class="checkout-btn" onclick="verifyAdminCode()">🔓 Unlock Admin</button>
     <button class="btn" style="width:100%;margin-top:8px;padding:10px;border:1px solid #6c6c8a;border-radius:30px;background:transparent;color:#6c6c8a;cursor:pointer" onclick="closeModal('adminLoginModal')">Cancel</button>
   </div>
 </div>
 
-<!-- ============================================================
-     ADMIN PANEL
-     ============================================================ -->
+<!-- ADMIN PANEL -->
 <div id="adminModal" class="modal-overlay admin-modal">
   <div class="modal-box">
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:15px">
@@ -304,14 +293,13 @@ a{color:#00d4ff}
         </select>
       </div>
 
-      <!-- IMAGE UPLOAD (with cropper) -->
       <div class="form-group">
         <label>Product Image *</label>
         <img id="prodImagePreview" class="preview-img" alt="preview">
         <input type="hidden" id="prodImageUrl">
         <div class="upload-area" onclick="triggerUpload()">
           <i class="fas fa-cloud-upload-alt"></i>
-          <p>📷 Click to upload from gallery (Photo will be cropped to 1:1)</p>
+          <p>📷 Click to upload from gallery (Auto-cropped to 1:1)</p>
           <input type="file" id="prodImageInput" accept="image/*" onchange="handleImageSelect(event)">
         </div>
       </div>
@@ -330,9 +318,7 @@ a{color:#00d4ff}
   </div>
 </div>
 
-<!-- ============================================================
-     CROPPER MODAL
-     ============================================================ -->
+<!-- CROPPER MODAL -->
 <div id="cropperModal" class="modal-overlay cropper-modal">
   <div class="modal-box">
     <h2 style="justify-content:center"><i class="fas fa-crop"></i> Crop Image</h2>
@@ -345,14 +331,12 @@ a{color:#00d4ff}
       <input type="range" id="cropZoom" min="0.5" max="3" step="0.01" value="1">
     </div>
     <div class="crop-hint">👆 Drag to move • Slider to zoom</div>
-    <button class="checkout-btn" onclick="applyCrop()">✅ Apply Crop & Upload</button>
+    <button class="checkout-btn" onclick="applyCrop()">✅ Apply Crop</button>
     <button class="btn" style="width:100%;margin-top:8px;padding:10px;border:1px solid #6c6c8a;border-radius:30px;background:transparent;color:#6c6c8a;cursor:pointer" onclick="cancelCrop()">Cancel</button>
   </div>
 </div>
 
-<!-- ============================================================
-     NAVBAR
-     ============================================================ -->
+<!-- NAVBAR -->
 <nav class="navbar">
   <div class="logo-section">
     <div class="logo">
@@ -379,9 +363,7 @@ a{color:#00d4ff}
   <div class="menu-toggle" onclick="toggleMenu()"><i class="fas fa-bars"></i></div>
 </nav>
 
-<!-- ============================================================
-     MAIN
-     ============================================================ -->
+<!-- MAIN -->
 <div class="main-container">
   <div id="homeSection">
     <div class="hero-section">
@@ -448,11 +430,11 @@ const firebaseConfig = {
   measurementId: "G-W49E5GTLMJ"
 };
 
-const ADMIN_CODE = "suraj@123";
+// 🔑 ADMIN PASSWORD — अभी के लिए suraj@123, बाद में बदल सकते हैं
+const ADMIN_PASSWORD = "suraj@123";
 
 firebase.initializeApp(firebaseConfig);
 const db = firebase.database();
-const storage = firebase.storage();
 
 let cart = JSON.parse(localStorage.getItem('cart') || '[]');
 let allProducts = [];
@@ -470,19 +452,17 @@ let cropX = 0, cropY = 0;
 let cropDragging = false;
 let cropStartX = 0, cropStartY = 0;
 let cropBaseScale = 1;
-const CROP_SIZE = 300; // px (matches .crop-container)
+const CROP_SIZE = 300;
 
 /* ============================================================
-   SYNC CODE
+   SYNC CODE — 6 DIGIT NUMBERS
    ============================================================ */
 function generateSyncCode() {
-  const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
-  let code = 'SHOP-';
-  for (let i = 0; i < 6; i++) code += chars[Math.floor(Math.random() * chars.length)];
-  return code;
+  // 6-digit random number (100000–999999)
+  return String(Math.floor(100000 + Math.random() * 900000));
 }
 function ensureSyncCode() {
-  if (!syncCode) {
+  if (!syncCode || syncCode.length !== 6 || !/^\d+$/.test(syncCode)) {
     syncCode = generateSyncCode();
     localStorage.setItem('sync_code', syncCode);
   }
@@ -514,9 +494,9 @@ function openEnterCodeModal() {
 }
 
 function loadListByCode() {
-  const input = document.getElementById('enterCodeInput').value.trim().toUpperCase();
+  const input = document.getElementById('enterCodeInput').value.trim();
   if (!input) return showToast('⚠️ Please enter a Sync Code', true);
-  if (!input.startsWith('SHOP-')) return showToast('⚠️ Code must start with SHOP-', true);
+  if (!/^\d{6}$/.test(input)) return showToast('⚠️ Code must be 6 digits', true);
 
   showToast('⏳ Loading your list...');
   db.ref('lists/' + input).once('value').then(snap => {
@@ -769,7 +749,7 @@ function saveList() {
 }
 
 /* ============================================================
-   ADMIN LOGIN
+   ADMIN LOGIN (Password)
    ============================================================ */
 function openAdminLogin() {
   if (isAdmin) {
@@ -781,14 +761,14 @@ function openAdminLogin() {
 }
 function verifyAdminCode() {
   const entered = document.getElementById('adminCodeInput').value.trim();
-  if (entered === ADMIN_CODE) {
+  if (entered === ADMIN_PASSWORD) {
     isAdmin = true;
     sessionStorage.setItem('is_admin', '1');
     closeModal('adminLoginModal');
     showToast('✅ Admin access granted');
     openAdminPanel();
   } else {
-    showToast('❌ Wrong Admin Code', true);
+    showToast('❌ Wrong Admin Password', true);
   }
 }
 function openAdminPanel() {
@@ -926,7 +906,7 @@ function loadAdminLists() {
 }
 
 /* ============================================================
-   IMAGE UPLOAD + CROPPER
+   IMAGE UPLOAD + CROPPER (Base64 → Database, NO Storage)
    ============================================================ */
 function triggerUpload() {
   document.getElementById('prodImageInput').click();
@@ -943,9 +923,7 @@ function handleImageSelect(event) {
   const reader = new FileReader();
   reader.onload = (e) => {
     const img = new Image();
-    img.onload = () => {
-      openCropper(img, e.target.result);
-    };
+    img.onload = () => openCropper(img, e.target.result);
     img.src = e.target.result;
   };
   reader.readAsDataURL(file);
@@ -960,7 +938,6 @@ function openCropper(img, dataUrl) {
   const cropImgEl = document.getElementById('cropImage');
   cropImgEl.src = dataUrl;
 
-  // Wait for DOM to settle then fit image
   setTimeout(() => {
     const minSide = Math.min(img.width, img.height);
     cropBaseScale = CROP_SIZE / minSide;
@@ -971,7 +948,6 @@ function openCropper(img, dataUrl) {
 
   document.getElementById('cropperModal').classList.add('active');
 
-  // Attach drag listeners
   const container = document.getElementById('cropContainer');
   container.onmousedown = startCropDrag;
   container.ontouchstart = startCropDrag;
@@ -1031,57 +1007,30 @@ function cancelCrop() {
 function applyCrop() {
   if (!cropImg) return;
 
-  // Calculate crop area in source image coordinates
-  const scale = cropBaseScale * cropScale; // displayed px per source px
-  const dispW = cropImg.width * scale;
-  const dispH = cropImg.height * scale;
-
-  // Source coords of top-left of crop window
+  const scale = cropBaseScale * cropScale;
   const srcX = -cropX / scale;
   const srcY = -cropY / scale;
   const srcSize = CROP_SIZE / scale;
 
-  // Draw to canvas at 800x800 (final size)
+  // 400x400px canvas (compressed → ~40-80KB)
   const canvas = document.createElement('canvas');
-  canvas.width = 800;
-  canvas.height = 800;
+  canvas.width = 400;
+  canvas.height = 400;
   const ctx = canvas.getContext('2d');
   ctx.fillStyle = '#0f0f1e';
-  ctx.fillRect(0, 0, 800, 800);
-  ctx.drawImage(cropImg, srcX, srcY, srcSize, srcSize, 0, 0, 800, 800);
+  ctx.fillRect(0, 0, 400, 400);
+  ctx.drawImage(cropImg, srcX, srcY, srcSize, srcSize, 0, 0, 400, 400);
 
-  // Compress to JPEG (quality 0.85) → base64
-  const base64 = canvas.toDataURL('image/jpeg', 0.85);
+  // Compress heavily (JPEG 0.75)
+  const base64 = canvas.toDataURL('image/jpeg', 0.75);
 
-  showToast('⏳ Uploading image...');
-
-  // Convert base64 → Blob
-  const blob = dataURLtoBlob(base64);
-  const filename = 'products/' + Date.now() + '_' + Math.random().toString(36).slice(2, 8) + '.jpg';
-  const ref = storage.ref(filename);
-  ref.put(blob).then(() => ref.getDownloadURL()).then(url => {
-    document.getElementById('prodImageUrl').value = url;
-    const prev = document.getElementById('prodImagePreview');
-    prev.src = url;
-    prev.style.display = 'block';
-    closeModal('cropperModal');
-    document.getElementById('prodImageInput').value = '';
-    showToast('✅ Image uploaded!');
-  }).catch(err => {
-    showToast('❌ Upload failed: ' + err.message, true);
-  });
-}
-
-function dataURLtoBlob(dataUrl) {
-  const arr = dataUrl.split(',');
-  const mime = arr[0].match(/:(.*?);/)[1];
-  const bstr = atob(arr[1]);
-  let n = bstr.length;
-  const u8arr = new Uint8Array(n);
-  while (n--) {
-    u8arr[n] = bstr.charCodeAt(n);
-  }
-  return new Blob([u8arr], { type: mime });
+  document.getElementById('prodImageUrl').value = base64;
+  const prev = document.getElementById('prodImagePreview');
+  prev.src = base64;
+  prev.style.display = 'block';
+  closeModal('cropperModal');
+  document.getElementById('prodImageInput').value = '';
+  showToast('✅ Image ready (stored in Database)');
 }
 
 /* ============================================================
